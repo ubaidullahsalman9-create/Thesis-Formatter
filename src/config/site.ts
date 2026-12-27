@@ -10,12 +10,19 @@ export const SITE_CONFIG = {
   googleSiteVerification: "",
   bingSiteVerification: "",
   colors: {
-    primary: "#1e3a5f",
-    background: "#faf9f6",
-    text: "#111827",
+    navy: "#172554",
+    primary: "#4338ca",
+    primaryHover: "#3730a3",
+    primarySoft: "#eef2ff",
+    background: "#f8fafc",
+    surface: "#ffffff",
+    heading: "#0f172a",
+    body: "#334155",
+    muted: "#64748b",
+    border: "#e2e8f0",
   },
-  privacyPolicyUpdatedAt: "2026-12-27",
-  termsUpdatedAt: "2026-12-27",
+  privacyPolicyUpdatedAt: "2026-12-28",
+  termsUpdatedAt: "2026-12-28",
 } as const;
 
 export function canonicalUrl(path: string): string {

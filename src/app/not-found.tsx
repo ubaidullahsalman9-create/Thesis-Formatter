@@ -1,32 +1,30 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
-export default function NotFoundPage() {
+export default function NotFound() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
-      <p className="text-xs font-semibold uppercase tracking-wider text-[#6b7280]">
+    <div className="mx-auto max-w-xl px-4 py-20 text-center sm:px-6">
+      <p className="text-xs font-semibold uppercase tracking-wider text-[#4338ca]">
         404 — Page not found
       </p>
-      <h1 className="mt-3 font-editorial text-3xl font-semibold text-[#111827] sm:text-4xl">
+      <h1 className="mt-2 font-heading text-3xl font-bold text-[#0f172a]">
         We couldn&apos;t find that page
       </h1>
-      <p className="mt-3 text-sm leading-relaxed text-[#4b5563]">
-        The page you requested may have moved or is no longer available. You can open
-        the formatter directly or browse our university guidelines.
+      <p className="mt-3 text-sm leading-relaxed text-[#334155]">
+        The page you requested may have moved or does not exist. You can return to the
+        homepage or open the thesis formatter directly.
       </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link
-          href="/thesis-formatter/"
-          className="inline-flex items-center gap-2 rounded-md bg-[#1e3a5f] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#152b47]"
-        >
-          Format my thesis
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+      <div className="mt-7 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="rounded-md border border-[#d1d5db] bg-white px-5 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f9fafb]"
+          className="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2.5 text-sm font-semibold text-[#0f172a] hover:bg-[#f8fafc]"
         >
           Back to home
+        </Link>
+        <Link
+          href="/thesis-formatter/"
+          className="rounded-lg bg-[#4338ca] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3730a3]"
+        >
+          Open formatter
         </Link>
       </div>
     </div>

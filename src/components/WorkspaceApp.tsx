@@ -397,7 +397,7 @@ export function WorkspaceApp({
     <div className="space-y-5">
       {/* Requirement Source */}
       <div>
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6b7280]">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
           Formatting requirements
         </h2>
         <div className="mt-2.5 grid grid-cols-2 gap-1.5">
@@ -430,20 +430,20 @@ export function WorkspaceApp({
           <div className="mt-3 space-y-2.5">
             <div className="grid grid-cols-3 gap-1.5">
               <div className="relative col-span-2">
-                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#9ca3af]" />
+                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#94a3b8]" />
                 <input
                   type="text"
                   value={presetQuery}
                   onChange={(e) => setPresetQuery(e.target.value)}
                   placeholder="Search university..."
-                  className="w-full rounded-md border border-[#d1d5db] bg-white py-1.5 pl-8 pr-2.5 text-xs text-[#111827] placeholder:text-[#9ca3af]"
+                  className="w-full rounded-md border border-[#cbd5e1] bg-white py-1.5 pl-8 pr-2.5 text-xs text-[#0f172a] placeholder:text-[#94a3b8]"
                 />
               </div>
               <select
                 value={countryFilter}
                 onChange={(e) => setCountryFilter(e.target.value)}
                 aria-label="Filter universities by region"
-                className="rounded-md border border-[#d1d5db] bg-white px-2 py-1.5 text-xs text-[#111827]"
+                className="rounded-md border border-[#cbd5e1] bg-white px-2 py-1.5 text-xs text-[#0f172a]"
               >
                 <option value="all">All</option>
                 <option value="United States">US</option>
@@ -455,7 +455,7 @@ export function WorkspaceApp({
               value={selectedPresetId}
               onChange={(e) => handlePresetChange(e.target.value)}
               aria-label="Select university preset"
-              className="w-full rounded-md border border-[#d1d5db] bg-white px-2.5 py-2 text-xs font-medium text-[#111827]"
+              className="w-full rounded-md border border-[#cbd5e1] bg-white px-2.5 py-2 text-xs font-medium text-[#0f172a]"
             >
               {filteredPresets.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -466,17 +466,17 @@ export function WorkspaceApp({
             </select>
 
             {activePreset && (
-              <div className="rounded-md border border-[#e5e4df] bg-[#faf9f6] p-3 text-xs space-y-1">
-                <p className="font-medium text-[#111827]">
+              <div className="rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-3 text-xs space-y-1">
+                <p className="font-medium text-[#0f172a]">
                   {activePreset.graduateSchool || activePreset.degreeProgram}
                 </p>
-                <div className="flex flex-wrap gap-3 text-[#4b5563]">
+                <div className="flex flex-wrap gap-3 text-[#334155]">
                   {activePreset.officialSourceUrl && (
                     <a
                       href={activePreset.officialSourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[#1e3a5f] hover:underline"
+                      className="inline-flex items-center gap-1 text-[#4338ca] hover:underline"
                     >
                       Guidelines <ExternalLink className="h-3 w-3" />
                     </a>
@@ -486,7 +486,7 @@ export function WorkspaceApp({
                       href={activePreset.officialTemplateUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[#1e3a5f] hover:underline"
+                      className="inline-flex items-center gap-1 text-[#4338ca] hover:underline"
                     >
                       Official templates <ExternalLink className="h-3 w-3" />
                     </a>
@@ -499,7 +499,7 @@ export function WorkspaceApp({
 
         {reqMode === "pdf" && (
           <div className="mt-3 space-y-2.5">
-            <p className="text-xs text-[#4b5563]">
+            <p className="text-xs text-[#334155]">
               Upload a text-based guideline PDF to detect margins, fonts, and spacing.
             </p>
             <input
@@ -510,18 +510,18 @@ export function WorkspaceApp({
                 const f = e.target.files?.[0];
                 if (f) handlePdfUpload(f);
               }}
-              className="block w-full text-xs text-[#4b5563] file:mr-2.5 file:rounded-md file:border file:border-[#d1d5db] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#111827]"
+              className="block w-full text-xs text-[#334155] file:mr-2.5 file:rounded-md file:border file:border-[#cbd5e1] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#0f172a]"
             />
             {pdfLoading && (
-              <p className="flex items-center gap-1.5 text-xs text-[#1e3a5f]">
+              <p className="flex items-center gap-1.5 text-xs text-[#4338ca]">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 Reading PDF guidelines...
               </p>
             )}
             {pdfError && <p className="text-xs text-red-700">{pdfError}</p>}
             {pdfResult && (
-              <div className="space-y-1.5 rounded-md border border-[#e5e4df] bg-[#faf9f6] p-2.5 text-xs">
-                <p className="font-medium text-[#111827]">
+              <div className="space-y-1.5 rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-2.5 text-xs">
+                <p className="font-medium text-[#0f172a]">
                   Found {pdfResult.detectedRules.length} rule(s) ({pdfResult.pageCount}{" "}
                   pages)
                 </p>
@@ -537,7 +537,7 @@ export function WorkspaceApp({
 
         {reqMode === "template" && (
           <div className="mt-3 space-y-2.5">
-            <p className="text-xs text-[#4b5563]">
+            <p className="text-xs text-[#334155]">
               Upload a university Word (.docx) template to match its page setup and body
               styles.
             </p>
@@ -549,11 +549,11 @@ export function WorkspaceApp({
                 const f = e.target.files?.[0];
                 if (f) handleTemplateUpload(f);
               }}
-              className="block w-full text-xs text-[#4b5563] file:mr-2.5 file:rounded-md file:border file:border-[#d1d5db] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#111827]"
+              className="block w-full text-xs text-[#334155] file:mr-2.5 file:rounded-md file:border file:border-[#cbd5e1] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#0f172a]"
             />
             {templateError && <p className="text-xs text-red-700">{templateError}</p>}
             {templateNotes.length > 0 && (
-              <ul className="space-y-1 rounded-md border border-[#e5e4df] bg-[#faf9f6] p-2.5 text-xs text-[#4b5563]">
+              <ul className="space-y-1 rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-2.5 text-xs text-[#334155]">
                 {templateNotes.map((n, i) => (
                   <li key={i}>• {n}</li>
                 ))}
@@ -564,13 +564,13 @@ export function WorkspaceApp({
       </div>
 
       {/* Essential Formatting Controls */}
-      <div className="border-t border-[#e5e4df] pt-4 space-y-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6b7280]">
+      <div className="border-t border-[#e2e8f0] pt-4 space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">
           Layout &amp; Typography
         </h3>
 
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-xs text-[#4b5563]">
+          <label className="text-xs text-[#334155]">
             Paper size
             <select
               value={rules.page.size}
@@ -580,13 +580,13 @@ export function WorkspaceApp({
                   page: { ...rules.page, size: e.target.value as PageSizePreset },
                 })
               }
-              className="mt-1 w-full rounded-md border border-[#d1d5db] bg-white px-2 py-1.5 text-xs text-[#111827]"
+              className="mt-1 w-full rounded-md border border-[#cbd5e1] bg-white px-2 py-1.5 text-xs text-[#0f172a]"
             >
               <option value="Letter">US Letter</option>
               <option value="A4">A4</option>
             </select>
           </label>
-          <label className="text-xs text-[#4b5563]">
+          <label className="text-xs text-[#334155]">
             Orientation
             <select
               value={rules.page.orientation}
@@ -599,7 +599,7 @@ export function WorkspaceApp({
                   },
                 })
               }
-              className="mt-1 w-full rounded-md border border-[#d1d5db] bg-white px-2 py-1.5 text-xs text-[#111827]"
+              className="mt-1 w-full rounded-md border border-[#cbd5e1] bg-white px-2 py-1.5 text-xs text-[#0f172a]"
             >
               <option value="portrait">Portrait</option>
               <option value="landscape">Landscape</option>
@@ -608,7 +608,7 @@ export function WorkspaceApp({
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-xs text-[#4b5563]">
+          <label className="text-xs text-[#334155]">
             Body font
             <input
               type="text"
@@ -619,10 +619,10 @@ export function WorkspaceApp({
                   body: { ...rules.body, fontFamily: e.target.value },
                 })
               }
-              className="mt-1 w-full rounded-md border border-[#d1d5db] bg-white px-2 py-1.5 text-xs text-[#111827]"
+              className="mt-1 w-full rounded-md border border-[#cbd5e1] bg-white px-2 py-1.5 text-xs text-[#0f172a]"
             />
           </label>
-          <label className="text-xs text-[#4b5563]">
+          <label className="text-xs text-[#334155]">
             Size (pt)
             <input
               type="number"
@@ -639,10 +639,10 @@ export function WorkspaceApp({
                   },
                 })
               }
-              className="mt-1 w-full rounded-md border border-[#d1d5db] bg-white px-2 py-1.5 text-xs text-[#111827]"
+              className="mt-1 w-full rounded-md border border-[#cbd5e1] bg-white px-2 py-1.5 text-xs text-[#0f172a]"
             />
           </label>
-          <label className="text-xs text-[#4b5563]">
+          <label className="text-xs text-[#334155]">
             Line spacing
             <select
               value={rules.body.lineSpacing}
@@ -655,7 +655,7 @@ export function WorkspaceApp({
                   },
                 })
               }
-              className="mt-1 w-full rounded-md border border-[#d1d5db] bg-white px-2 py-1.5 text-xs text-[#111827]"
+              className="mt-1 w-full rounded-md border border-[#cbd5e1] bg-white px-2 py-1.5 text-xs text-[#0f172a]"
             >
               <option value={1.0}>Single (1.0)</option>
               <option value={1.15}>1.15</option>
@@ -663,7 +663,7 @@ export function WorkspaceApp({
               <option value={2.0}>Double (2.0)</option>
             </select>
           </label>
-          <label className="text-xs text-[#4b5563]">
+          <label className="text-xs text-[#334155]">
             Alignment
             <select
               value={rules.body.alignment}
@@ -676,7 +676,7 @@ export function WorkspaceApp({
                   },
                 })
               }
-              className="mt-1 w-full rounded-md border border-[#d1d5db] bg-white px-2 py-1.5 text-xs text-[#111827]"
+              className="mt-1 w-full rounded-md border border-[#cbd5e1] bg-white px-2 py-1.5 text-xs text-[#0f172a]"
             >
               <option value="left">Left</option>
               <option value="justify">Justify</option>
@@ -688,16 +688,16 @@ export function WorkspaceApp({
       </div>
 
       {/* Expandable Advanced Settings */}
-      <details className="rounded-md border border-[#e5e4df] bg-[#faf9f6] p-3 text-xs">
-        <summary className="flex cursor-pointer items-center justify-between font-semibold text-[#111827]">
+      <details className="rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-3 text-xs">
+        <summary className="flex cursor-pointer items-center justify-between font-semibold text-[#0f172a]">
           <span>Advanced settings</span>
-          <ChevronDown className="h-3.5 w-3.5 text-[#6b7280]" />
+          <ChevronDown className="h-3.5 w-3.5 text-[#64748b]" />
         </summary>
 
-        <div className="mt-3 space-y-4 border-t border-[#e5e4df] pt-3">
+        <div className="mt-3 space-y-4 border-t border-[#e2e8f0] pt-3">
           {/* Margins */}
           <div>
-            <p className="mb-1.5 font-medium text-[#111827]">Margins (inches)</p>
+            <p className="mb-1.5 font-medium text-[#0f172a]">Margins (inches)</p>
             <div className="grid grid-cols-5 gap-1.5">
               {(
                 [
@@ -708,7 +708,7 @@ export function WorkspaceApp({
                   ["Gutter", "gutterInches"],
                 ] as const
               ).map(([label, key]) => (
-                <label key={key} className="text-[11px] text-[#4b5563]">
+                <label key={key} className="text-[11px] text-[#334155]">
                   {label}
                   <input
                     type="number"
@@ -728,7 +728,7 @@ export function WorkspaceApp({
                         },
                       })
                     }
-                    className="mt-0.5 w-full rounded border border-[#d1d5db] bg-white px-1.5 py-1 text-xs text-[#111827]"
+                    className="mt-0.5 w-full rounded border border-[#cbd5e1] bg-white px-1.5 py-1 text-xs text-[#0f172a]"
                   />
                 </label>
               ))}
@@ -737,7 +737,7 @@ export function WorkspaceApp({
 
           {/* Paragraph spacing & indent */}
           <div className="grid grid-cols-3 gap-2">
-            <label className="text-[11px] text-[#4b5563]">
+            <label className="text-[11px] text-[#334155]">
               Before (pt)
               <input
                 type="number"
@@ -753,10 +753,10 @@ export function WorkspaceApp({
                     },
                   })
                 }
-                className="mt-0.5 w-full rounded border border-[#d1d5db] bg-white px-2 py-1 text-xs text-[#111827]"
+                className="mt-0.5 w-full rounded border border-[#cbd5e1] bg-white px-2 py-1 text-xs text-[#0f172a]"
               />
             </label>
-            <label className="text-[11px] text-[#4b5563]">
+            <label className="text-[11px] text-[#334155]">
               After (pt)
               <input
                 type="number"
@@ -772,10 +772,10 @@ export function WorkspaceApp({
                     },
                   })
                 }
-                className="mt-0.5 w-full rounded border border-[#d1d5db] bg-white px-2 py-1 text-xs text-[#111827]"
+                className="mt-0.5 w-full rounded border border-[#cbd5e1] bg-white px-2 py-1 text-xs text-[#0f172a]"
               />
             </label>
-            <label className="text-[11px] text-[#4b5563]">
+            <label className="text-[11px] text-[#334155]">
               Indent (in)
               <input
                 type="number"
@@ -792,17 +792,17 @@ export function WorkspaceApp({
                     },
                   })
                 }
-                className="mt-0.5 w-full rounded border border-[#d1d5db] bg-white px-2 py-1 text-xs text-[#111827]"
+                className="mt-0.5 w-full rounded border border-[#cbd5e1] bg-white px-2 py-1 text-xs text-[#0f172a]"
               />
             </label>
           </div>
 
           {/* Headings & References */}
           <div>
-            <p className="mb-1.5 font-medium text-[#111827]">Heading sizes (pt)</p>
+            <p className="mb-1.5 font-medium text-[#0f172a]">Heading sizes (pt)</p>
             <div className="grid grid-cols-3 gap-2">
               {(["h1", "h2", "h3"] as const).map((hKey) => (
-                <label key={hKey} className="text-[11px] text-[#4b5563]">
+                <label key={hKey} className="text-[11px] text-[#334155]">
                   {hKey.toUpperCase()}
                   <input
                     type="number"
@@ -821,12 +821,12 @@ export function WorkspaceApp({
                         },
                       })
                     }
-                    className="mt-0.5 w-full rounded border border-[#d1d5db] bg-white px-2 py-1 text-xs text-[#111827]"
+                    className="mt-0.5 w-full rounded border border-[#cbd5e1] bg-white px-2 py-1 text-xs text-[#0f172a]"
                   />
                 </label>
               ))}
             </div>
-            <label className="mt-2.5 flex items-center justify-between text-[#4b5563]">
+            <label className="mt-2.5 flex items-center justify-between text-[#334155]">
               <span>Format reference hanging indents ({rules.references.hangingIndentInches}&quot;)</span>
               <input
                 type="checkbox"
@@ -842,9 +842,9 @@ export function WorkspaceApp({
           </div>
 
           {/* Title Page Metadata */}
-          <div className="border-t border-[#e5e4df] pt-3">
-            <p className="font-medium text-[#111827]">Title page details (optional)</p>
-            <p className="mt-0.5 text-[11px] text-[#6b7280]">
+          <div className="border-t border-[#e2e8f0] pt-3">
+            <p className="font-medium text-[#0f172a]">Title page details (optional)</p>
+            <p className="mt-0.5 text-[11px] text-[#64748b]">
               Fill in missing fields to add a formatted title block. Blank fields are left
               out.
             </p>
@@ -868,7 +868,7 @@ export function WorkspaceApp({
                   onChange={(e) =>
                     setUserTitleMeta({ ...userTitleMeta, [key]: e.target.value })
                   }
-                  className="w-full rounded border border-[#d1d5db] bg-white px-2 py-1.5 text-xs text-[#111827] placeholder:text-[#9ca3af]"
+                  className="w-full rounded border border-[#cbd5e1] bg-white px-2 py-1.5 text-xs text-[#0f172a] placeholder:text-[#94a3b8]"
                 />
               ))}
             </div>
@@ -876,17 +876,17 @@ export function WorkspaceApp({
 
           {/* Manual Section Overrides */}
           {activeReport && activeReport.sectionHeadings.length > 0 && (
-            <div className="border-t border-[#e5e4df] pt-3">
-              <p className="font-medium text-[#111827]">
+            <div className="border-t border-[#e2e8f0] pt-3">
+              <p className="font-medium text-[#0f172a]">
                 Section roles ({activeReport.sectionHeadings.length})
               </p>
               <div className="mt-2 max-h-40 space-y-1.5 overflow-y-auto">
                 {activeReport.sectionHeadings.map((sh) => (
                   <div
                     key={sh.index}
-                    className="flex items-center justify-between gap-2 rounded border border-[#e5e4df] bg-white px-2 py-1"
+                    className="flex items-center justify-between gap-2 rounded border border-[#e2e8f0] bg-white px-2 py-1"
                   >
-                    <span className="truncate text-[11px] text-[#111827]">
+                    <span className="truncate text-[11px] text-[#0f172a]">
                       {sh.text}
                     </span>
                     <select
@@ -908,7 +908,7 @@ export function WorkspaceApp({
                           );
                         }
                       }}
-                      className="rounded border border-[#d1d5db] px-1.5 py-0.5 text-[11px]"
+                      className="rounded border border-[#cbd5e1] px-1.5 py-0.5 text-[11px]"
                     >
                       <option value="heading1">Heading 1</option>
                       <option value="heading2">Heading 2</option>
@@ -932,7 +932,7 @@ export function WorkspaceApp({
           type="button"
           onClick={() => runAnalysis(fileName, fileBytes, rules)}
           disabled={isProcessing}
-          className="w-full rounded-md border border-[#1e3a5f] bg-white px-3 py-2 text-xs font-medium text-[#1e3a5f] hover:bg-[#faf9f6] disabled:opacity-50"
+          className="w-full rounded-md border border-[#4338ca] bg-white px-3 py-2 text-xs font-medium text-[#4338ca] hover:bg-[#f8fafc] disabled:opacity-50"
         >
           Check again
         </button>
@@ -945,12 +945,12 @@ export function WorkspaceApp({
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="text-center">
-          <h1 className="font-editorial text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
+          <h1 className="font-heading text-3xl font-semibold tracking-tight text-[#0f172a] sm:text-4xl">
             {mode === "checker"
               ? "Check your thesis formatting"
               : "Format your thesis or dissertation"}
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#4b5563]">
+          <p className="mt-3 text-sm leading-relaxed text-[#334155]">
             Add your Microsoft Word (.docx) manuscript to inspect margins, fonts,
             spacing, headings, and page numbering. Everything runs privately on your
             device.
@@ -982,8 +982,8 @@ export function WorkspaceApp({
           onClick={() => fileInputRef.current?.click()}
           className={`mt-8 cursor-pointer rounded-xl border-2 border-dashed bg-white p-10 text-center transition-colors sm:p-14 ${
             dragActive
-              ? "border-[#1e3a5f] bg-[#f3f2ee]"
-              : "border-[#d1d5db] hover:border-[#1e3a5f]"
+              ? "border-[#4338ca] bg-[#f1f5f9]"
+              : "border-[#cbd5e1] hover:border-[#4338ca]"
           }`}
         >
           <input
@@ -996,11 +996,11 @@ export function WorkspaceApp({
               if (f) handleDocxFile(f);
             }}
           />
-          <FileUp className="mx-auto h-9 w-9 text-[#1e3a5f]" />
-          <p className="mt-4 text-base font-semibold text-[#111827]">
+          <FileUp className="mx-auto h-9 w-9 text-[#4338ca]" />
+          <p className="mt-4 text-base font-semibold text-[#0f172a]">
             Drop your Word (.docx) file here
           </p>
-          <p className="mt-1 text-xs text-[#6b7280]">
+          <p className="mt-1 text-xs text-[#64748b]">
             Supports .docx files up to 50 MB · Your original file is never modified
           </p>
           <button
@@ -1009,18 +1009,18 @@ export function WorkspaceApp({
               e.stopPropagation();
               fileInputRef.current?.click();
             }}
-            className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#1e3a5f] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#152b47] transition-colors"
+            className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#4338ca] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#3730a3] transition-colors"
           >
             Choose Word File
           </button>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6b7280]">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748b]">
           <span>Don&apos;t have your file handy?</span>
           <button
             type="button"
             onClick={handleLoadSample}
-            className="font-medium text-[#1e3a5f] hover:underline"
+            className="font-medium text-[#4338ca] hover:underline"
           >
             Try with a sample thesis →
           </button>
@@ -1030,24 +1030,24 @@ export function WorkspaceApp({
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6">
       {/* Top Document Bar */}
-      <div className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-[#e5e4df] bg-white px-5 py-4 sm:flex-row sm:items-center">
+      <div className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-[#e2e8f0] bg-white px-5 py-4 sm:flex-row sm:items-center">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <FileText className="h-4.5 w-4.5 shrink-0 text-[#1e3a5f]" />
-            <h1 className="truncate text-base font-semibold text-[#111827]">
+            <FileText className="h-4.5 w-4.5 shrink-0 text-[#4338ca]" />
+            <h1 className="truncate text-base font-semibold text-[#0f172a]">
               {fileName}
             </h1>
             {docStats && (
-              <span className="inline-flex items-center gap-1 rounded bg-[#f3f2ee] px-2 py-0.5 text-xs font-medium text-[#111827]">
-                <Check className="h-3 w-3 text-[#1e3a5f]" />
+              <span className="inline-flex items-center gap-1 rounded bg-[#f1f5f9] px-2 py-0.5 text-xs font-medium text-[#0f172a]">
+                <Check className="h-3 w-3 text-[#4338ca]" />
                 Document ready
               </span>
             )}
           </div>
           {docStats && (
-            <p className="mt-1 text-xs text-[#6b7280]">
+            <p className="mt-1 text-xs text-[#64748b]">
               {docStats.wordCount.toLocaleString()} words · {docStats.sectionCount}{" "}
               section{docStats.sectionCount === 1 ? "" : "s"} · {docStats.tableCount}{" "}
               table{docStats.tableCount === 1 ? "" : "s"} · {docStats.imageCount} image
@@ -1060,7 +1060,7 @@ export function WorkspaceApp({
           <button
             type="button"
             onClick={() => setSidebarOpen((v) => !v)}
-            className="hidden items-center gap-1.5 rounded-md border border-[#d1d5db] bg-white px-3 py-2 text-xs font-medium text-[#111827] hover:bg-[#f9fafb] lg:inline-flex"
+            className="hidden items-center gap-1.5 rounded-md border border-[#cbd5e1] bg-white px-3 py-2 text-xs font-medium text-[#0f172a] hover:bg-[#f9fafb] lg:inline-flex"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             {sidebarOpen ? "Hide settings" : "Show settings"}
@@ -1069,7 +1069,7 @@ export function WorkspaceApp({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#d1d5db] bg-white px-3 py-2 text-xs font-medium text-[#4b5563] hover:text-[#111827]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#cbd5e1] bg-white px-3 py-2 text-xs font-medium text-[#334155] hover:text-[#0f172a]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Start over
@@ -1083,7 +1083,7 @@ export function WorkspaceApp({
                 setActiveTab("issues");
               }}
               disabled={isProcessing || !activeReport}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#1e3a5f] px-4 py-2 text-xs font-medium text-white hover:bg-[#152b47] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#4338ca] px-4 py-2 text-xs font-medium text-white hover:bg-[#3730a3] disabled:opacity-50"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Fix my formatting issues
@@ -1094,7 +1094,7 @@ export function WorkspaceApp({
                 type="button"
                 onClick={handleApplyFormatting}
                 disabled={isProcessing || !activeReport}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#1e3a5f] px-4 py-2 text-xs font-medium text-white hover:bg-[#152b47] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#4338ca] px-4 py-2 text-xs font-medium text-white hover:bg-[#3730a3] disabled:opacity-50"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Apply formatting
@@ -1117,28 +1117,28 @@ export function WorkspaceApp({
 
       {/* Processing Progress */}
       {isProcessing && (
-        <div className="mb-5 rounded-lg border border-[#e5e4df] bg-white p-4">
+        <div className="mb-5 rounded-lg border border-[#e2e8f0] bg-white p-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <Loader2 className="h-4 w-4 animate-spin text-[#1e3a5f]" />
-              <span className="text-sm font-medium text-[#111827]">{progressStage}</span>
+              <Loader2 className="h-4 w-4 animate-spin text-[#4338ca]" />
+              <span className="text-sm font-medium text-[#0f172a]">{progressStage}</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-medium text-[#6b7280]">
+              <span className="text-xs font-medium text-[#64748b]">
                 {progressPercent}%
               </span>
               <button
                 type="button"
                 onClick={() => workerRef.current?.cancel()}
-                className="rounded border border-[#d1d5db] px-2.5 py-1 text-xs font-medium text-[#4b5563] hover:text-[#111827]"
+                className="rounded border border-[#cbd5e1] px-2.5 py-1 text-xs font-medium text-[#334155] hover:text-[#0f172a]"
               >
                 Cancel
               </button>
             </div>
           </div>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#f3f2ee]">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#f1f5f9]">
             <div
-              className="h-full bg-[#1e3a5f] transition-all duration-200"
+              className="h-full bg-[#4338ca] transition-all duration-200"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -1166,22 +1166,22 @@ export function WorkspaceApp({
       {/* Main Split Layout */}
       <div className="grid gap-6 lg:grid-cols-12">
         {sidebarOpen && (
-          <aside className="hidden rounded-lg border border-[#e5e4df] bg-white p-5 lg:col-span-4 lg:block lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto self-start">
+          <aside className="hidden rounded-lg border border-[#e2e8f0] bg-white p-5 lg:col-span-4 lg:block lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto self-start">
             {settingsPanel}
           </aside>
         )}
 
         <div className={sidebarOpen ? "lg:col-span-8" : "lg:col-span-12"}>
           {/* Navigation Tabs */}
-          <div className="mb-4 flex items-center justify-between border-b border-[#e5e4df]">
+          <div className="mb-4 flex items-center justify-between border-b border-[#e2e8f0]">
             <div className="flex gap-6 text-sm font-medium">
               <button
                 type="button"
                 onClick={() => setActiveTab("issues")}
                 className={`border-b-2 pb-2.5 transition-colors ${
                   activeTab === "issues"
-                    ? "border-[#1e3a5f] text-[#1e3a5f]"
-                    : "border-transparent text-[#6b7280] hover:text-[#111827]"
+                    ? "border-[#4338ca] text-[#4338ca]"
+                    : "border-transparent text-[#64748b] hover:text-[#0f172a]"
                 }`}
               >
                 Formatting report
@@ -1196,8 +1196,8 @@ export function WorkspaceApp({
                 onClick={() => setActiveTab("preview")}
                 className={`border-b-2 pb-2.5 transition-colors ${
                   activeTab === "preview"
-                    ? "border-[#1e3a5f] text-[#1e3a5f]"
-                    : "border-transparent text-[#6b7280] hover:text-[#111827]"
+                    ? "border-[#4338ca] text-[#4338ca]"
+                    : "border-transparent text-[#64748b] hover:text-[#0f172a]"
                 }`}
               >
                 Document preview
@@ -1207,8 +1207,8 @@ export function WorkspaceApp({
                 onClick={() => setActiveTab("settings")}
                 className={`border-b-2 pb-2.5 transition-colors lg:hidden ${
                   activeTab === "settings"
-                    ? "border-[#1e3a5f] text-[#1e3a5f]"
-                    : "border-transparent text-[#6b7280] hover:text-[#111827]"
+                    ? "border-[#4338ca] text-[#4338ca]"
+                    : "border-transparent text-[#64748b] hover:text-[#0f172a]"
                 }`}
               >
                 Settings
@@ -1218,7 +1218,7 @@ export function WorkspaceApp({
 
           {/* Mobile Settings Tab */}
           {activeTab === "settings" && (
-            <div className="rounded-lg border border-[#e5e4df] bg-white p-5 lg:hidden">
+            <div className="rounded-lg border border-[#e2e8f0] bg-white p-5 lg:hidden">
               {settingsPanel}
             </div>
           )}
@@ -1228,14 +1228,14 @@ export function WorkspaceApp({
             <div className="space-y-5">
               {/* Checker-to-Formatter Transition CTA */}
               {mode === "checker" && groupedIssues.fixable.length > 0 && !executionResult && (
-                <div className="rounded-lg border border-[#1e3a5f]/25 bg-[#f3f5f8] p-4">
+                <div className="rounded-lg border border-[#4338ca]/25 bg-[#eef2ff] p-4">
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <div>
-                      <p className="text-sm font-semibold text-[#111827]">
+                      <p className="text-sm font-semibold text-[#0f172a]">
                         {groupedIssues.fixable.length} fixable formatting{" "}
                         {groupedIssues.fixable.length === 1 ? "issue" : "issues"} detected
                       </p>
-                      <p className="mt-0.5 text-xs text-[#4b5563]">
+                      <p className="mt-0.5 text-xs text-[#334155]">
                         Switch to the formatter with your current document, university
                         preset, and settings intact—no re-upload required.
                       </p>
@@ -1246,7 +1246,7 @@ export function WorkspaceApp({
                         setMode("formatter");
                         setActiveTab("issues");
                       }}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#1e3a5f] px-4 py-2 text-xs font-medium text-white hover:bg-[#152b47]"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#4338ca] px-4 py-2 text-xs font-medium text-white hover:bg-[#3730a3]"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
                       Fix my formatting issues
@@ -1344,13 +1344,13 @@ export function WorkspaceApp({
 
               {/* 1. Fixable Issues (Shown First) */}
               {(issueFilter === "all" || issueFilter === "needs_correction") && (
-                <div className="rounded-lg border border-[#e5e4df] bg-white">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5e4df] px-4 py-3">
-                    <h3 className="text-sm font-semibold text-[#111827]">
+                <div className="rounded-lg border border-[#e2e8f0] bg-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] px-4 py-3">
+                    <h3 className="text-sm font-semibold text-[#0f172a]">
                       Fixable issues ({groupedIssues.fixable.length})
                     </h3>
                     {groupedIssues.fixable.length > 0 && (
-                      <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#1e3a5f]">
+                      <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#4338ca]">
                         <input
                           type="checkbox"
                           checked={allFixableSelected}
@@ -1361,11 +1361,11 @@ export function WorkspaceApp({
                     )}
                   </div>
                   {groupedIssues.fixable.length === 0 ? (
-                    <p className="px-4 py-4 text-xs text-[#4b5563]">
+                    <p className="px-4 py-4 text-xs text-[#334155]">
                       No automatic formatting fixes are needed for the active rules.
                     </p>
                   ) : (
-                    <div className="divide-y divide-[#e5e4df]">
+                    <div className="divide-y divide-[#e2e8f0]">
                       {groupedIssues.fixable.map((issue) => (
                         <IssueRow
                           key={issue.id}
@@ -1382,13 +1382,13 @@ export function WorkspaceApp({
               {/* 2. Manual Verification in Word */}
               {(issueFilter === "all" || issueFilter === "requires_manual_review") &&
                 groupedIssues.manual.length > 0 && (
-                  <div className="rounded-lg border border-[#e5e4df] bg-white">
-                    <div className="border-b border-[#e5e4df] px-4 py-3">
-                      <h3 className="text-sm font-semibold text-[#111827]">
+                  <div className="rounded-lg border border-[#e2e8f0] bg-white">
+                    <div className="border-b border-[#e2e8f0] px-4 py-3">
+                      <h3 className="text-sm font-semibold text-[#0f172a]">
                         Manual verification in Word ({groupedIssues.manual.length})
                       </h3>
                     </div>
-                    <div className="divide-y divide-[#e5e4df]">
+                    <div className="divide-y divide-[#e2e8f0]">
                       {groupedIssues.manual.map((issue) => (
                         <IssueRow
                           key={issue.id}
@@ -1404,13 +1404,13 @@ export function WorkspaceApp({
               {/* 3. Unsupported / Print Requirements */}
               {(issueFilter === "all" || issueFilter === "unsupported") &&
                 groupedIssues.unsupported.length > 0 && (
-                  <div className="rounded-lg border border-[#e5e4df] bg-white">
-                    <div className="border-b border-[#e5e4df] px-4 py-3">
-                      <h3 className="text-sm font-semibold text-[#111827]">
+                  <div className="rounded-lg border border-[#e2e8f0] bg-white">
+                    <div className="border-b border-[#e2e8f0] px-4 py-3">
+                      <h3 className="text-sm font-semibold text-[#0f172a]">
                         Not automated ({groupedIssues.unsupported.length})
                       </h3>
                     </div>
-                    <div className="divide-y divide-[#e5e4df]">
+                    <div className="divide-y divide-[#e2e8f0]">
                       {groupedIssues.unsupported.map((issue) => (
                         <IssueRow
                           key={issue.id}
@@ -1428,13 +1428,13 @@ export function WorkspaceApp({
                 groupedIssues.passed.length > 0 && (
                   <details
                     open={issueFilter === "passed"}
-                    className="rounded-lg border border-[#e5e4df] bg-white"
+                    className="rounded-lg border border-[#e2e8f0] bg-white"
                   >
-                    <summary className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-semibold text-[#111827]">
+                    <summary className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-semibold text-[#0f172a]">
                       <span>Passed checks ({groupedIssues.passed.length})</span>
-                      <ChevronDown className="h-4 w-4 text-[#6b7280]" />
+                      <ChevronDown className="h-4 w-4 text-[#64748b]" />
                     </summary>
-                    <div className="divide-y divide-[#e5e4df] border-t border-[#e5e4df]">
+                    <div className="divide-y divide-[#e2e8f0] border-t border-[#e2e8f0]">
                       {groupedIssues.passed.map((issue) => (
                         <IssueRow
                           key={issue.id}
@@ -1451,16 +1451,16 @@ export function WorkspaceApp({
 
           {/* PREVIEW TAB */}
           {activeTab === "preview" && previewData && (
-            <div className="rounded-lg border border-[#e5e4df] bg-white">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e4df] px-4 py-3">
-                <div className="inline-flex rounded-md border border-[#e5e4df] bg-[#f3f2ee] p-0.5 text-xs font-medium">
+            <div className="rounded-lg border border-[#e2e8f0] bg-white">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2e8f0] px-4 py-3">
+                <div className="inline-flex rounded-md border border-[#e2e8f0] bg-[#f1f5f9] p-0.5 text-xs font-medium">
                   <button
                     type="button"
                     onClick={() => setPreviewMode("before")}
                     className={`rounded px-3 py-1 transition-colors ${
                       previewMode === "before"
-                        ? "bg-white text-[#111827] shadow-xs"
-                        : "text-[#4b5563]"
+                        ? "bg-white text-[#0f172a] shadow-xs"
+                        : "text-[#334155]"
                     }`}
                   >
                     Before
@@ -1470,15 +1470,15 @@ export function WorkspaceApp({
                     onClick={() => setPreviewMode("after")}
                     className={`rounded px-3 py-1 transition-colors ${
                       previewMode === "after"
-                        ? "bg-white text-[#111827] shadow-xs"
-                        : "text-[#4b5563]"
+                        ? "bg-white text-[#0f172a] shadow-xs"
+                        : "text-[#334155]"
                     }`}
                   >
                     After
                   </button>
                 </div>
 
-                <label className="inline-flex items-center gap-1.5 text-xs text-[#4b5563]">
+                <label className="inline-flex items-center gap-1.5 text-xs text-[#334155]">
                   <input
                     type="checkbox"
                     checked={showStructureLabels}
@@ -1488,8 +1488,8 @@ export function WorkspaceApp({
                 </label>
               </div>
 
-              <div className="border-b border-[#e5e4df] bg-[#faf9f6] px-4 py-2.5 text-xs text-[#4b5563] flex items-start gap-2">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6b7280]" />
+              <div className="border-b border-[#e2e8f0] bg-[#f8fafc] px-4 py-2.5 text-xs text-[#334155] flex items-start gap-2">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#64748b]" />
                 <span>
                   This preview shows approximate styling and structure. Final pagination,
                   page numbers, and Table of Contents fields must be checked in Microsoft
@@ -1497,8 +1497,8 @@ export function WorkspaceApp({
                 </span>
               </div>
 
-              <div className="bg-[#f3f2ee]/60 p-4 sm:p-6">
-                <div className="mx-auto max-h-[540px] max-w-[740px] space-y-3 overflow-y-auto rounded border border-[#e5e4df] bg-white px-7 py-7 shadow-xs sm:px-10">
+              <div className="bg-[#f1f5f9]/60 p-4 sm:p-6">
+                <div className="mx-auto max-h-[540px] max-w-[740px] space-y-3 overflow-y-auto rounded border border-[#e2e8f0] bg-white px-7 py-7 shadow-xs sm:px-10">
                   {previewData.blocks.map((block) => {
                     const st =
                       previewMode === "after" ? block.afterStyle : block.beforeStyle;
@@ -1525,7 +1525,7 @@ export function WorkspaceApp({
                         }}
                       >
                         {showStructureLabels && (
-                          <span className="mr-2 inline-block rounded bg-[#f3f2ee] px-1.5 py-0.5 font-sans text-[10px] font-medium uppercase text-[#6b7280]">
+                          <span className="mr-2 inline-block rounded bg-[#f1f5f9] px-1.5 py-0.5 font-sans text-[10px] font-medium uppercase text-[#64748b]">
                             {block.role}
                           </span>
                         )}
@@ -1554,9 +1554,9 @@ function SummaryMetric({
 }) {
   const styles = {
     amber: "border-amber-200 bg-amber-50/60 text-amber-950",
-    navy: "border-blue-200 bg-blue-50/50 text-[#1e3a5f]",
+    navy: "border-blue-200 bg-blue-50/50 text-[#4338ca]",
     green: "border-emerald-200 bg-emerald-50/50 text-emerald-950",
-    neutral: "border-[#e5e4df] bg-white text-[#111827]",
+    neutral: "border-[#e2e8f0] bg-white text-[#0f172a]",
   }[tone];
 
   return (
@@ -1582,8 +1582,8 @@ function ModeButton({
       onClick={onClick}
       className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
         active
-          ? "border-[#1e3a5f] bg-[#1e3a5f] text-white"
-          : "border-[#d1d5db] bg-white text-[#4b5563] hover:text-[#111827]"
+          ? "border-[#4338ca] bg-[#4338ca] text-white"
+          : "border-[#cbd5e1] bg-white text-[#334155] hover:text-[#0f172a]"
       }`}
     >
       {label}
@@ -1606,8 +1606,8 @@ function FilterPill({
       onClick={onClick}
       className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
         active
-          ? "bg-[#111827] text-white"
-          : "bg-[#f3f2ee] text-[#4b5563] hover:text-[#111827]"
+          ? "bg-[#0f172a] text-white"
+          : "bg-[#f1f5f9] text-[#334155] hover:text-[#0f172a]"
       }`}
     >
       {label}
@@ -1666,9 +1666,9 @@ function IssueRow({
 
   const statusStyles: Record<FormattingIssue["status"], string> = {
     needs_correction: "bg-amber-50 text-amber-900 border-amber-200",
-    requires_manual_review: "bg-blue-50 text-[#1e3a5f] border-blue-200",
+    requires_manual_review: "bg-blue-50 text-[#4338ca] border-blue-200",
     passed: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    unsupported: "bg-[#f3f2ee] text-[#4b5563] border-[#e5e4df]",
+    unsupported: "bg-[#f1f5f9] text-[#334155] border-[#e2e8f0]",
   };
 
   const statusLabels: Record<FormattingIssue["status"], string> = {
@@ -1692,8 +1692,8 @@ function IssueRow({
             />
           )}
           <div>
-            <p className="text-sm font-medium text-[#111827]">{display.title}</p>
-            <p className="mt-0.5 text-[#4b5563]">{display.description}</p>
+            <p className="text-sm font-medium text-[#0f172a]">{display.title}</p>
+            <p className="mt-0.5 text-[#334155]">{display.description}</p>
           </div>
         </div>
         <span
@@ -1705,13 +1705,13 @@ function IssueRow({
         </span>
       </div>
 
-      <div className="mt-2 grid gap-2 rounded bg-[#faf9f6] px-3 py-2 text-[#4b5563] sm:ml-6 sm:grid-cols-2">
+      <div className="mt-2 grid gap-2 rounded bg-[#f8fafc] px-3 py-2 text-[#334155] sm:ml-6 sm:grid-cols-2">
         <div>
-          <span className="font-medium text-[#111827]">Expected:</span>{" "}
+          <span className="font-medium text-[#0f172a]">Expected:</span>{" "}
           {display.expected}
         </div>
         <div>
-          <span className="font-medium text-[#111827]">Current:</span>{" "}
+          <span className="font-medium text-[#0f172a]">Current:</span>{" "}
           {display.actual}
         </div>
       </div>

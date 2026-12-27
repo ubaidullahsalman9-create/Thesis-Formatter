@@ -1,27 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #faf9f6;
+  --bg-page: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-subtle: #f3f2ee;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --accent-navy: #1e3a5f;
-  --accent-navy-hover: #152b47;
-  --border-subtle: #e5e4df;
-  --font-serif: "Newsreader", "Georgia", "Cambria", "Times New Roman", serif;
+  --bg-subtle: #f1f5f9;
+  --text-heading: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --brand-navy: #172554;
+  --brand-indigo: #4338ca;
+  --brand-indigo-hover: #3730a3;
+  --brand-indigo-soft: #eef2ff;
+  --border-subtle: #e2e8f0;
+  --status-success: #15803d;
+  --status-warning: #b45309;
+  --status-error: #b91c1c;
+  --font-heading: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--bg-page);
-  color: var(--text-primary);
+  color: var(--text-body);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--text-heading);
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Preserve readable focus rings across keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--brand-indigo);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

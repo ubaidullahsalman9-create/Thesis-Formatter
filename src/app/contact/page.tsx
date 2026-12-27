@@ -3,74 +3,101 @@ import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Contact ${SITE_CONFIG.brandName}`,
+  title: "Contact",
   description:
-    "How to reach ThesisAlign for formatting questions, bug reports, university guideline corrections, or preset requests.",
+    "Support information for ThesisAlign: reporting formatting issues, requesting university presets, correcting guideline rules, and sharing bug reports.",
   alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      <h1 className="font-editorial text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
-        Contact {SITE_CONFIG.brandName}
+    <div className="mx-auto max-w-[820px] px-4 py-12 sm:px-6 sm:py-16">
+      <h1 className="font-heading text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
+        Contact &amp; Support
       </h1>
-      <p className="mt-4 text-base leading-relaxed text-[#4b5563]">
-        We welcome bug reports, formatting questions, requests for new university
-        presets, and corrections to published university guidelines.
+      <p className="mt-4 text-base leading-relaxed text-[#334155]">
+        We welcome feedback on formatting behavior, bug reports, corrections to
+        published university guidelines, and requests for additional university
+        presets.
       </p>
 
-      <div className="mt-8 space-y-5 rounded-lg border border-[#e5e4df] bg-white p-6 text-sm text-[#4b5563]">
-        <section>
-          <h2 className="text-base font-semibold text-[#111827]">
-            Support &amp; guideline inquiries
+      <div className="mt-8 space-y-6">
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-6">
+          <h2 className="font-heading text-lg font-bold text-[#0f172a]">
+            How to reach us
           </h2>
           {SITE_CONFIG.contactEmailConfigured ? (
-            <p className="mt-2">
-              Email us at{" "}
+            <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
+              For general questions, technical support, university preset requests, or
+              guideline corrections, email{" "}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="font-medium text-[#1e3a5f] hover:underline"
+                className="font-semibold text-[#4338ca] hover:underline"
               >
                 {SITE_CONFIG.contactEmail}
               </a>
               .
             </p>
           ) : (
-            <div className="mt-2 rounded-md border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-950">
-              <strong>Launch configuration pending:</strong> The public support mailbox (
-              <code>{SITE_CONFIG.contactEmail}</code>) must be configured by the site
-              owner before enabling direct email links.
-            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#334155]">
+              Direct email support is not yet active on this site. While the support
+              mailbox is being finalized, you can review our{" "}
+              <Link
+                href="/resources/"
+                className="font-semibold text-[#4338ca] hover:underline"
+              >
+                formatting guides
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/university-thesis-formatting/"
+                className="font-semibold text-[#4338ca] hover:underline"
+              >
+                university directory
+              </Link>{" "}
+              for step-by-step Word instructions and official graduate school links.
+            </p>
           )}
         </section>
 
-        <section>
-          <h2 className="text-base font-semibold text-[#111827]">
-            Do not send confidential manuscripts
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-6">
+          <h2 className="font-heading text-lg font-bold text-[#0f172a]">
+            Topics we can help with
           </h2>
-          <p className="mt-1.5">
-            Please do not attach confidential or unpublished thesis documents when
-            reaching out. Instead, describe the formatting issue, your university and
-            degree program, and—if possible—link to your graduate school&apos;s public
-            formatting manual.
-          </p>
+          <ul className="mt-3 space-y-2 text-sm text-[#334155]">
+            <li>• General questions about how {SITE_CONFIG.brandName} works</li>
+            <li>• Document formatting issues or unexpected layout results</li>
+            <li>• Technical support and browser compatibility bug reports</li>
+            <li>• Corrections to existing university formatting rules</li>
+            <li>• New university preset requests and feature suggestions</li>
+          </ul>
         </section>
 
-        <section>
-          <h2 className="text-base font-semibold text-[#111827]">Helpful links</h2>
-          <ul className="mt-2 space-y-1.5 text-xs font-medium text-[#1e3a5f]">
-            <li>
-              <Link href="/university-thesis-formatting/" className="hover:underline">
-                Browse supported universities →
-              </Link>
-            </li>
-            <li>
-              <Link href="/resources/" className="hover:underline">
-                Read Word formatting guides →
-              </Link>
-            </li>
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-6">
+          <h2 className="font-heading text-lg font-bold text-[#0f172a]">
+            What to include when reporting an issue
+          </h2>
+          <p className="mt-2 text-sm text-[#334155]">
+            To help diagnose formatting or technical issues quickly, please include:
+          </p>
+          <ul className="mt-3 space-y-1.5 text-sm text-[#334155]">
+            <li>• Your university name and degree program (e.g., PhD, Master&apos;s)</li>
+            <li>• A link to your graduate school&apos;s official formatting manual, if applicable</li>
+            <li>• The specific formatting problem (margins, font, headings, page numbering, etc.)</li>
+            <li>• Your web browser name and operating system</li>
+            <li>• A brief, non-sensitive description of any error message shown</li>
           </ul>
+        </section>
+
+        <section className="rounded-xl border border-amber-200 bg-amber-50/70 p-6">
+          <h2 className="font-heading text-base font-bold text-[#0f172a]">
+            Do not send confidential manuscripts
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+            Please do not attach confidential, unpublished, or embargoed thesis
+            documents when requesting support. Describe the formatting symptom or test
+            with a minimal non-sensitive sample instead.
+          </p>
         </section>
       </div>
     </div>
