@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `Online Dissertation Formatter for Word Documents | ${SITE_CONFIG.brandName}`,
+    absolute: "Online Dissertation Formatter for Word Documents | ThesisAlign",
   },
   description:
     "Format multi-chapter PhD and Master's dissertations in Microsoft Word (.docx) with ThesisAlign while preserving equations, tables, footnotes, and citations.",
@@ -21,21 +20,22 @@ export default function DissertationFormatterPage() {
       <p className="mt-4 text-base leading-relaxed text-[#4b5563]">
         Doctoral and master&apos;s dissertations often span hundreds of pages, multiple
         section breaks, mathematical equations, footnotes, and extensive reference lists.
-        ThesisAlign standardizes your layout in minutes while keeping your original
+        ThesisAlign standardizes your layout in your browser while keeping your original
         file and research content untouched.
       </p>
 
       <div className="mt-8 rounded-lg border border-[#e5e4df] bg-white p-6">
         <h2 className="font-editorial text-xl font-semibold text-[#111827]">
-          Designed for long, complex documents
+          Built for multi-section doctoral &amp; master&apos;s manuscripts
         </h2>
         <ul className="mt-4 space-y-3 text-sm text-[#4b5563]">
           <li className="flex items-start gap-2.5">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e3a5f]" />
             <span>
               <strong className="text-[#111827]">Section-aware margins &amp; pagination:</strong>{" "}
-              Applies front-matter Roman numerals and Chapter 1 Arabic numerals across
-              section breaks, plus title-page top margins where required.
+              Applies lowercase Roman numerals (i, ii, iii) to preliminary pages and
+              restarts Arabic numbering (1, 2, 3) at Chapter 1 across Word section
+              breaks, including title-page top margins where required.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
@@ -43,14 +43,16 @@ export default function DissertationFormatterPage() {
             <span>
               <strong className="text-[#111827]">Consistent chapter &amp; subheading hierarchy:</strong>{" "}
               Unifies Heading 1, Heading 2, and Heading 3 fonts, sizes, and spacing
-              without altering tables, equations, or captions.
+              without altering tables, equations, footnotes, or figure captions.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e3a5f]" />
             <span>
-              <strong className="text-[#111827]">Private on your device:</strong> Your
-              unpublished dissertation never leaves your computer.
+              <strong className="text-[#111827]">University-specific presets:</strong>{" "}
+              Includes verified graduate school presets for UT Austin, Texas A&amp;M,
+              University of Florida, University of Michigan (Rackham), Ohio State, UCLA,
+              Purdue, and USC.
             </span>
           </li>
         </ul>
@@ -69,6 +71,36 @@ export default function DissertationFormatterPage() {
           >
             Browse university guidelines
           </Link>
+        </div>
+      </div>
+
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <div className="rounded-lg border border-[#e5e4df] bg-white p-5">
+          <h2 className="text-base font-semibold text-[#111827]">
+            Preserves complex academic elements
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">
+            Because ThesisAlign modifies your Word document&apos;s underlying styles and
+            section properties directly, embedded OMML equations, Zotero/EndNote/Word
+            citations, hyperlinks, footnotes, and multi-column tables remain intact.
+          </p>
+        </div>
+        <div className="rounded-lg border border-[#e5e4df] bg-white p-5">
+          <h2 className="text-base font-semibold text-[#111827]">
+            Final step before graduate school upload
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">
+            After downloading your formatted <code>.docx</code>, open it in Microsoft
+            Word and press <code>Ctrl+A</code> then <code>F9</code> to refresh your Table
+            of Contents, List of Figures, and List of Tables. See our{" "}
+            <Link
+              href="/resources/dissertation-formatting-checklist/"
+              className="font-medium text-[#1e3a5f] hover:underline"
+            >
+              dissertation formatting checklist
+            </Link>{" "}
+            for full pre-submission checks.
+          </p>
         </div>
       </div>
     </div>

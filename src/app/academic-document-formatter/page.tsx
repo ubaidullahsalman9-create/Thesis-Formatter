@@ -13,26 +13,69 @@ export default function AcademicDocumentFormatterPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
       <h1 className="font-editorial text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
-        Academic document formatter
+        Academic document formatter for Word (.docx)
       </h1>
       <p className="mt-4 text-base leading-relaxed text-[#4b5563]">
-        ThesisAlign updates your Word document&apos;s layout and styles directly
-        while keeping your text, tables, images, equations, footnotes, and citations
-        intact.
+        ThesisAlign updates your Word document&apos;s layout, styles, and section
+        properties directly in your browser while keeping your text, tables, images,
+        equations, footnotes, and citations intact.
       </p>
 
-      <div className="mt-8 space-y-4 rounded-lg border border-[#e5e4df] bg-white p-6 text-sm text-[#4b5563]">
-        <h2 className="text-base font-semibold text-[#111827]">
-          What ThesisAlign handles
-        </h2>
-        <p>• Page setup: US Letter and A4 dimensions, standard and binding margins, and title-page top margins.</p>
-        <p>• Body text: Font family, font size, alignment, line spacing, paragraph spacing, and indentation.</p>
-        <p>• Academic sections: Heading 1–3 hierarchy, abstracts, captions, and reference hanging indents.</p>
-        <p>• Page numbering: Footer page numbers with Roman numeral front matter and Arabic main chapters.</p>
-        <p className="pt-2 text-xs text-[#6b7280]">
-          Note: Dynamic Word fields such as Table of Contents, List of Figures, and List
-          of Tables must be updated in Microsoft Word (Ctrl+A then F9) after downloading.
-        </p>
+      <div className="mt-8 overflow-hidden rounded-lg border border-[#e5e4df] bg-white">
+        <div className="border-b border-[#e5e4df] px-6 py-4">
+          <h2 className="text-base font-semibold text-[#111827]">
+            Automated formatting vs. manual Word verification
+          </h2>
+        </div>
+        <table className="w-full text-left text-sm">
+          <thead className="bg-[#faf9f6] text-xs uppercase text-[#6b7280]">
+            <tr>
+              <th className="px-6 py-3">Document element</th>
+              <th className="px-6 py-3">What ThesisAlign handles</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#e5e4df] text-[#4b5563]">
+            <tr>
+              <td className="px-6 py-3 font-medium text-[#111827]">Page setup</td>
+              <td className="px-6 py-3">
+                US Letter and A4 dimensions, standard and gutter margins, and
+                title-page top margins.
+              </td>
+            </tr>
+            <tr>
+              <td className="px-6 py-3 font-medium text-[#111827]">Body text</td>
+              <td className="px-6 py-3">
+                Font family, font size, alignment, line spacing, paragraph spacing, and
+                first-line indentation.
+              </td>
+            </tr>
+            <tr>
+              <td className="px-6 py-3 font-medium text-[#111827]">
+                Academic sections
+              </td>
+              <td className="px-6 py-3">
+                Heading 1–3 hierarchy, abstracts, figure/table captions, and reference
+                hanging indents.
+              </td>
+            </tr>
+            <tr>
+              <td className="px-6 py-3 font-medium text-[#111827]">Page numbering</td>
+              <td className="px-6 py-3">
+                Footer page-number fields with Roman numeral front matter and Arabic
+                main chapters.
+              </td>
+            </tr>
+            <tr>
+              <td className="px-6 py-3 font-medium text-[#111827]">
+                Verify in Word
+              </td>
+              <td className="px-6 py-3">
+                Updating TOC/LOF/LOT fields (<code>Ctrl+A</code> then <code>F9</code>),
+                visual page breaks, and PDF accessibility tags.
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div className="mt-8 flex flex-wrap gap-3">

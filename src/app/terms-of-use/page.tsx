@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Terms of Use | ${SITE_CONFIG.brandName}`,
+  title: "Terms of Use",
   description:
     "Terms of Use for ThesisAlign: service scope, user responsibilities, document ownership, and Microsoft Word verification requirements.",
   alternates: { canonical: "/terms-of-use/" },

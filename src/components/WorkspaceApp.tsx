@@ -52,6 +52,7 @@ export function WorkspaceApp({
 }: {
   initialMode?: "formatter" | "checker";
 }) {
+  const [mode, setMode] = useState<"formatter" | "checker">(initialMode);
   const workerRef = useRef<DocxWorkerClient | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const pdfInputRef = useRef<HTMLInputElement | null>(null);
@@ -945,7 +946,7 @@ export function WorkspaceApp({
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="text-center">
           <h1 className="font-editorial text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
-            {initialMode === "checker"
+            {mode === "checker"
               ? "Check your thesis formatting"
               : "Format your thesis or dissertation"}
           </h1>
@@ -1074,7 +1075,20 @@ export function WorkspaceApp({
             Start over
           </button>
 
-          {initialMode === "formatter" && (
+          {mode === "checker" ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMode("formatter");
+                setActiveTab("issues");
+              }}
+              disabled={isProcessing || !activeReport}
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#1e3a5f] px-4 py-2 text-xs font-medium text-white hover:bg-[#152b47] disabled:opacity-50"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              Fix my formatting issues
+            </button>
+          ) : (
             <>
               <button
                 type="button"
@@ -1212,6 +1226,35 @@ export function WorkspaceApp({
           {/* ISSUES TAB */}
           {activeTab === "issues" && activeReport && (
             <div className="space-y-5">
+              {/* Checker-to-Formatter Transition CTA */}
+              {mode === "checker" && groupedIssues.fixable.length > 0 && !executionResult && (
+                <div className="rounded-lg border border-[#1e3a5f]/25 bg-[#f3f5f8] p-4">
+                  <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                    <div>
+                      <p className="text-sm font-semibold text-[#111827]">
+                        {groupedIssues.fixable.length} fixable formatting{" "}
+                        {groupedIssues.fixable.length === 1 ? "issue" : "issues"} detected
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#4b5563]">
+                        Switch to the formatter with your current document, university
+                        preset, and settings intact—no re-upload required.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMode("formatter");
+                        setActiveTab("issues");
+                      }}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#1e3a5f] px-4 py-2 text-xs font-medium text-white hover:bg-[#152b47]"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Fix my formatting issues
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Applied Summary Banner */}
               {executionResult && (
                 <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 text-xs">

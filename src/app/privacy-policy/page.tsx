@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Privacy Policy | ${SITE_CONFIG.brandName}`,
+  title: "Privacy Policy",
   description:
     "How ThesisAlign handles your Word documents, temporary browser memory, external links, and static hosting logs.",
   alternates: { canonical: "/privacy-policy/" },

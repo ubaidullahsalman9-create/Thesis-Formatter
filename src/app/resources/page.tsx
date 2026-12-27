@@ -5,7 +5,7 @@ import { RESOURCE_GUIDES } from "@/data/resources";
 import { SITE_CONFIG } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Thesis & Dissertation Formatting Resources | ${SITE_CONFIG.brandName}`,
+  title: "Thesis & Dissertation Formatting Resources",
   description:
     "Practical Microsoft Word guides for thesis and dissertation formatting: margins, Roman and Arabic page numbering, tables of contents, headings, and submission checklists.",
   alternates: { canonical: "/resources/" },

@@ -84,7 +84,7 @@ export default async function UniversityPresetDetailPage({
       <div className="mt-4 flex flex-col justify-between gap-6 border-b border-[#e5e4df] pb-8 sm:flex-row sm:items-end">
         <div>
           <h1 className="font-editorial text-3xl font-semibold tracking-tight text-[#111827] sm:text-4xl">
-            {preset.universityName}
+            {preset.universityName} Thesis &amp; Dissertation Formatting
           </h1>
           <p className="mt-2 text-sm text-[#4b5563]">
             {preset.graduateSchool || preset.department}

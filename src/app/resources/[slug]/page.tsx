@@ -152,6 +152,55 @@ export default async function ResourceGuidePage({
         </section>
       )}
 
+      {guide.example && (
+        <section className="mt-8 rounded-lg border border-[#e5e4df] bg-white p-6">
+          <h2 className="font-editorial text-lg font-semibold text-[#111827]">
+            {guide.example.title}
+          </h2>
+          <pre className="mt-3 whitespace-pre-wrap rounded-md bg-[#faf9f6] p-4 font-sans text-xs leading-relaxed text-[#374151] border border-[#e5e4df]">
+            {guide.example.content}
+          </pre>
+        </section>
+      )}
+
+      {guide.troubleshooting && guide.troubleshooting.length > 0 && (
+        <section className="mt-8 rounded-lg border border-[#e5e4df] bg-white p-6">
+          <h2 className="font-editorial text-lg font-semibold text-[#111827]">
+            Common Word troubleshooting
+          </h2>
+          <dl className="mt-3 space-y-4 text-sm">
+            {guide.troubleshooting.map((item, i) => (
+              <div key={i}>
+                <dt className="font-semibold text-[#111827]">{item.issue}</dt>
+                <dd className="mt-1 text-[#4b5563]">{item.fix}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {guide.references && guide.references.length > 0 && (
+        <section className="mt-8 rounded-lg border border-[#e5e4df] bg-[#faf9f6] p-5">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6b7280]">
+            Authoritative references
+          </h2>
+          <ul className="mt-2.5 space-y-1.5 text-xs">
+            {guide.references.map((ref, i) => (
+              <li key={i}>
+                <a
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#1e3a5f] hover:underline"
+                >
+                  {ref.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Tool CTA */}
       <div className="mt-10 flex flex-col justify-between gap-4 rounded-lg border border-[#e5e4df] bg-[#1e3a5f] p-6 text-white sm:flex-row sm:items-center">
         <div>
