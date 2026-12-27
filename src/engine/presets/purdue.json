@@ -1,0 +1,152 @@
+{
+  "id": "purdue",
+  "slug": "purdue",
+  "universityName": "Purdue University",
+  "abbreviation": "Purdue",
+  "country": "United States",
+  "campus": "West Lafayette, IN",
+  "graduateSchool": "Office of the Vice Provost for Graduate Students and Postdoctoral Scholars (OGSPS)",
+  "department": "All Graduate Programs (Standard / APA / LaTeX Templates)",
+  "degreeProgram": "Master's Thesis / PhD Dissertation",
+  "guidelineVersion": "Purdue OGSPS Thesis & Dissertation Guidelines (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "Purdue University OGSPS — Thesis Templates & Formatting Requirements",
+  "officialSourceUrl": "https://purdue.edu/academics/ogsps/thesis/templates/",
+  "officialTemplateUrl": "https://purdue.edu/academics/ogsps/thesis/templates/",
+  "requiresOfficialTemplate": true,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "APA / IEEE / Discipline-specific (Template-dependent)",
+  "notes": [
+    "Purdue strongly recommends starting from the official OGSPS Word (Standard or APA) or LaTeX templates.",
+    "Standard margins: 1.0\" on all sides (1.25\" left margin only if departmental binding requires it).",
+    "Readable serif font (Times New Roman 12 pt standard; Garamond, Georgia, Palatino allowed), double-spaced (2.0x) body text."
+  ],
+  "ambiguousRequirements": [
+    "Left margin is 1.0\" for standard electronic submission, or 1.25\" if a bound copy is required by the department."
+  ],
+  "unsupportedRequirements": [
+    "Purdue OGSPS official Word template macro/style validation and HammerRR deposit check",
+    "Title page unnumbered 'i' suppression verification in Word"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "US Letter (8.5\" × 11\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "1.0\" on all sides (or 1.25\" left for binding)", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "12 pt serif (Times New Roman, Garamond, Georgia, Palatino)", "support": "auto_correct" },
+    { "label": "Line Spacing", "requirement": "Double-spaced (2.0x) body; single-spaced quotes, footnotes, references", "support": "auto_correct" },
+    { "label": "Preliminary Pages & Pagination", "requirement": "Roman (ii, iii...) front matter; Arabic (1, 2...) starting Chapter 1", "support": "check_only" }
+  ],
+  "rules": {
+    "id": "purdue",
+    "name": "Purdue University — Thesis & Dissertation",
+    "description": "US Letter, 1.0 in margins, 12 pt Times New Roman (or serif), 2.0x double-spaced body, single-spaced references & captions.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "minMarginInches": 1.0,
+        "maxMarginInches": 1.25
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": ["Times New Roman", "Garamond", "Georgia", "Palatino"],
+      "fontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 12
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": false,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "ohio-state",
+  "slug": "ohio-state",
+  "universityName": "Ohio State University",
+  "abbreviation": "OSU",
+  "country": "United States",
+  "campus": "Columbus, OH",
+  "graduateSchool": "OSU Graduate School",
+  "department": "All Graduate Programs (Thesis, Dissertation, DMA)",
+  "degreeProgram": "Master's Thesis / PhD Dissertation / DMA",
+  "guidelineVersion": "OSU Graduate School Document Preparation Guidelines (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "Ohio State University Graduate School — Formatting Guidelines",
+  "officialSourceUrl": "https://gradsch.osu.edu/current-students/dissertations-and-theses/document-preparation/formatting-guidelines-theses",
+  "officialTemplateUrl": "https://gradsch.osu.edu/current-students/dissertations-and-theses/document-preparation/formatting-guidelines-theses",
+  "requiresOfficialTemplate": false,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Discipline-specific style (Author-maintained)",
+  "notes": [
+    "Standard 1.0\" margins on all sides (1.5\" left margin only for personally bound print copies).",
+    "Any readable standard text font (serif such as Times New Roman/Garamond/Georgia or sans-serif such as Arial/Calibri) in 10–12 pt (12 pt standard).",
+    "Double-spaced (2.0x) body text; single-spaced bibliography entries with double space between entries."
+  ],
+  "ambiguousRequirements": [
+    "10–12 pt body font size is permitted; 12 pt Times New Roman or Arial is standard.",
+    "1.5x line spacing is sometimes permitted for long documents, though 2.0x double-spacing is preferred.",
+    "Recommended 2.0\" top margin on the first page of major divisions (chapters, Abstract, Bibliography, Vita, Appendices)."
+  ],
+  "unsupportedRequirements": [
+    "2.0\" top margin specifically on chapter-opening pages",
+    "Required Vita section formatting and OhioLINK ETD PDF/A compliance"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "US Letter (8.5\" × 11\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "1.0\" on all sides", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "Readable font (Times New Roman, Arial, Garamond, Georgia, Palatino, Calibri), 10–12 pt", "support": "auto_correct" },
+    { "label": "Line Spacing", "requirement": "Double-spaced (2.0x) body; single-spaced (1.0x) references", "support": "auto_correct" },
+    { "label": "Pagination", "requirement": "Title & Copyright unnumbered; Roman preliminaries; Arabic (1, 2...) bottom-center", "support": "check_only" }
+  ],
+  "rules": {
+    "id": "ohio-state",
+    "name": "Ohio State University — Thesis & Dissertation",
+    "description": "US Letter, 1.0 in margins, 12 pt serif (10–12 pt allowed), 2.0x double-spaced body, single-spaced references, bottom-center numbering.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": ["Times New Roman", "Arial", "Garamond", "Georgia", "Palatino", "Calibri"],
+      "fontSizePt": 12,
+      "minFontSizePt": 10,
+      "maxFontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "allowedLineSpacings": [1.5, 2.0],
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 12
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": false,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

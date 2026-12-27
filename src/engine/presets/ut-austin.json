@@ -1,0 +1,156 @@
+{
+  "id": "ut-austin",
+  "slug": "ut-austin",
+  "universityName": "University of Texas at Austin",
+  "abbreviation": "UT Austin",
+  "country": "United States",
+  "campus": "Austin, TX",
+  "graduateSchool": "Office of Graduate and Postdoctoral Studies (OGPS)",
+  "department": "All Graduate Programs (Master's Thesis & Doctoral Dissertation)",
+  "degreeProgram": "Master's Thesis / Doctoral Dissertation",
+  "guidelineVersion": "UT Austin OGPS Digital Submission Guidelines (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "UT Austin Graduate School — Digital Submission & Formatting Guidelines",
+  "officialSourceUrl": "https://graduate.utexas.edu/navigating/graduation/digital-submission",
+  "officialTemplateUrl": "https://graduate.utexas.edu/navigating/graduation/digital-submission",
+  "requiresOfficialTemplate": false,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Departmental style guide (APA / MLA / Chicago / IEEE)",
+  "notes": [
+    "US Letter (8.5\" × 11\") with uniform margins of at least 1.0\" on all four sides.",
+    "12-point black serif or sans-serif typeface (e.g., Times New Roman, Georgia, Garamond).",
+    "Consistent 1.5x or 2.0x (double) body spacing; single-spaced captions, footnotes, and bibliography entries."
+  ],
+  "ambiguousRequirements": [
+    "Body line spacing can be 1.5x or 2.0x (double-spaced) depending on departmental template; both are accepted.",
+    "Page number placement in the footer (bottom-center or bottom-right) varies by template."
+  ],
+  "unsupportedRequirements": [
+    "Preliminary format review PDF submission to Graduate Student Services",
+    "Texas Digital Library (TDL) ETD metadata and signature/committee approval page verification",
+    "Automatic Table of Contents field page number updates (must be updated in Word)"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "US Letter (8.5\" × 11\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "At least 1.0\" on all sides (T/B/L/R)", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "12 pt black font (Times New Roman, Georgia, Garamond)", "support": "auto_correct" },
+    { "label": "Line Spacing", "requirement": "Consistent 2.0x (double) or 1.5x body spacing", "support": "auto_correct" },
+    { "label": "References & Captions", "requirement": "Single-spaced (1.0x) with consistent indentation", "support": "auto_correct" },
+    { "label": "Preliminary Pages & Pagination", "requirement": "Lower-case Roman (ii, iii...) for front matter; Arabic (1, 2...) starting Chapter 1", "support": "check_only" },
+    { "label": "TDL Digital Submission", "requirement": "Final PDF/A & Graduate Student Services format review", "support": "unsupported" }
+  ],
+  "rules": {
+    "id": "ut-austin",
+    "name": "UT Austin — Thesis & Dissertation",
+    "description": "US Letter, >=1.0 in margins, 12 pt Times New Roman / Georgia / Garamond, 2.0x (or 1.5x) line spacing, Roman front matter / Arabic main body.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "minMarginInches": 1.0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": ["Times New Roman", "Georgia", "Garamond", "Arial", "Calibri"],
+      "fontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "allowedLineSpacings": [1.5, 2.0],
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 6
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": false,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

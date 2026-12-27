@@ -1,0 +1,155 @@
+{
+  "id": "university-of-florida",
+  "slug": "university-of-florida",
+  "universityName": "University of Florida",
+  "abbreviation": "UF",
+  "country": "United States",
+  "campus": "Gainesville, FL",
+  "graduateSchool": "UF Graduate School (Editorial Office)",
+  "department": "All Graduate Programs (Master's Thesis & PhD Dissertation)",
+  "degreeProgram": "Master's Thesis / PhD Dissertation",
+  "guidelineVersion": "UF Graduate School Formatting Guide (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "University of Florida Graduate School — Formatting Guidelines",
+  "officialSourceUrl": "https://grad.ufl.edu/current/academics/tdp/formatting/",
+  "officialTemplateUrl": "https://it.ufl.edu/helpdesk/graduate-resources/ms-word--latex-templates/",
+  "requiresOfficialTemplate": true,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Discipline-specific style (Author-maintained)",
+  "notes": [
+    "UF strictly requires exactly 1.0\" margins on all four sides.",
+    "Allowed fonts: Times New Roman or Arial (12 pt) used consistently throughout.",
+    "Body text must be double-spaced (2.0x) and strictly LEFT-aligned (ragged right; do NOT justify text).",
+    "Major division headings (chapter titles, preliminary headings, references, appendices) must be ALL CAPS and NOT bold, centered at the top of the page.",
+    "Continuous Arabic numerals (1, 2, 3...) are used throughout the entire document (including preliminary pages, centered at the bottom)."
+  ],
+  "ambiguousRequirements": [
+    "Both Times New Roman and Arial (12 pt) are permitted; do not mix them within the same document."
+  ],
+  "unsupportedRequirements": [
+    "UFIT official template automated macro/field checks and Editorial Office PDF review",
+    "Automatic uppercase text transformation on Heading 1 (verify ALL CAPS in Word)",
+    "Biographical Sketch and specific UF front-matter page ordering (Title, Copyright, Dedication, Acknowledgments, TOC, List of Tables, List of Figures, Abstract)"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "US Letter (8.5\" × 11\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "Exactly 1.0\" on all four sides", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "Times New Roman or Arial, 12 pt", "support": "auto_correct" },
+    { "label": "Alignment & Spacing", "requirement": "Left-aligned (no justification), double-spaced (2.0x), first-line indent", "support": "auto_correct" },
+    { "label": "Major Headings (H1)", "requirement": "Centered, NOT bold, single-spaced, ALL CAPS (verify capitalization in Word)", "support": "auto_correct" },
+    { "label": "Single-Spaced Elements", "requirement": "Headings, captions, block quotes, and references single-spaced", "support": "auto_correct" },
+    { "label": "Continuous Arabic Pagination", "requirement": "Continuous Arabic numerals (1, 2, 3...) centered at bottom throughout front matter and body", "support": "check_only" }
+  ],
+  "rules": {
+    "id": "university-of-florida",
+    "name": "University of Florida — Thesis & Dissertation",
+    "description": "US Letter, exact 1.0 in margins, Times New Roman or Arial 12 pt, 2.0x double-spaced, left-aligned (no justification), non-bold centered H1, continuous Arabic pagination.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": ["Times New Roman", "Arial"],
+      "fontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "lineSpacing": 2.0,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": false,
+        "italic": false,
+        "uppercase": true,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 12
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "left"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "decimal",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": false,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

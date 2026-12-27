@@ -1,0 +1,146 @@
+{
+  "id": "comsats-ms-phd",
+  "slug": "comsats-ms-phd-thesis",
+  "universityName": "COMSATS University Islamabad (CUI)",
+  "country": "Pakistan",
+  "department": "Graduate Studies / All Campuses (MS & PhD Thesis)",
+  "degreeProgram": "MS / PhD Thesis",
+  "guidelineVersion": "CUI Graduate Thesis Formatting Guidelines (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "COMSATS University Islamabad Campus Graduate Guidelines & Templates (comsats.edu.pk)",
+  "officialSourceUrl": "https://www.comsats.edu.pk/",
+  "isPublic": false,
+  "isDemonstrationPreset": false,
+  "citationStyle": "IEEE / APA (Department-dependent, author-maintained)",
+  "notes": [
+    "Aligned with COMSATS University Islamabad MS/PhD thesis guidelines and HEC formatting criteria.",
+    "Some CUI departments (e.g., CS/EE) distribute campus-specific Word/LaTeX templates; verify departmental rules before final binding."
+  ],
+  "ambiguousRequirements": [
+    "Body line spacing is 1.5x in standard MS/PhD templates, though some departments accept 2.0x (double) spacing.",
+    "Proposal documents may use 1.0 in uniform margins instead of 1.5 in left binding margin."
+  ],
+  "unsupportedRequirements": [
+    "COMSATS crest logo and cover page gold/embossed binding specifications",
+    "Plagiarism similarity report attachment and signed defense certificate",
+    "Automatic Table of Contents / List of Figures / List of Tables field updates"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "A4 (8.27\" × 11.69\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "Left 1.5\", Top/Bottom/Right 1.0\"", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "Times New Roman, 12 pt, 1.5x line spacing", "support": "auto_correct" },
+    { "label": "Headings", "requirement": "H1 14 pt Bold, H2 12 pt Bold, H3 12 pt Bold Italic", "support": "auto_correct" },
+    { "label": "Captions & References", "requirement": "10 pt captions; single-spaced (1.0x) references with 0.5\" hanging indent", "support": "auto_correct" },
+    { "label": "Preliminary Pages & Numbering", "requirement": "Lower-case Roman (i, ii...) for preliminaries; Arabic (1, 2...) for chapters", "support": "check_only" },
+    { "label": "Binding & Declarations", "requirement": "Physical binding & signed plagiarism/approval forms", "support": "unsupported" }
+  ],
+  "rules": {
+    "id": "comsats-ms-phd",
+    "name": "COMSATS University Islamabad — MS / PhD Thesis",
+    "description": "A4, 1.5 in left margin, 1.0 in T/B/R, Times New Roman 12 pt, 1.5x line spacing, H1 14 pt Bold, Roman preliminaries / Arabic body.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.5,
+        "rightInches": 1.0,
+        "gutterInches": 0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "justify",
+      "lineSpacing": 1.5,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 6,
+      "firstLineIndentInches": 0
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 16,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 1.5,
+      "alignment": "justify"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 6
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": true,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

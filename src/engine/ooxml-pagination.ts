@@ -1,0 +1,232 @@
+import {
+  getChildElementsByTagName,
+  getDescendantsByTagName,
+  getOrCreateWChild,
+  parseXml,
+  R_NS,
+  SECTPR_CHILD_ORDER,
+  serializeXml,
+  setWAttr,
+  W_NS,
+} from "./xml";
+import type { LoadedDocxPackage } from "./docx-package";
+import type { FormattingRuleSet } from "./schema";
+
+const FOOTER_CONTENT_TYPE =
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml";
+const FOOTER_REL_TYPE =
+  "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer";
+
+function buildPageNumberFooterXml(
+  fontFamily: string,
+  fontSizePt: number,
+  alignment: "center" | "right"
+): string {
+  const halfPts = Math.round(fontSizePt * 2);
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="${W_NS}" xmlns:r="${R_NS}">
+  <w:p>
+    <w:pPr>
+      <w:jc w:val="${alignment}"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="${escapeXmlAttr(fontFamily)}" w:hAnsi="${escapeXmlAttr(fontFamily)}" w:cs="${escapeXmlAttr(fontFamily)}"/>
+        <w:sz w:val="${halfPts}"/>
+        <w:szCs w:val="${halfPts}"/>
+      </w:rPr>
+      <w:fldChar w:fldCharType="begin"/>
+    </w:r>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="${escapeXmlAttr(fontFamily)}" w:hAnsi="${escapeXmlAttr(fontFamily)}" w:cs="${escapeXmlAttr(fontFamily)}"/>
+        <w:sz w:val="${halfPts}"/>
+        <w:szCs w:val="${halfPts}"/>
+      </w:rPr>
+      <w:instrText xml:space="preserve"> PAGE </w:instrText>
+    </w:r>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="${escapeXmlAttr(fontFamily)}" w:hAnsi="${escapeXmlAttr(fontFamily)}" w:cs="${escapeXmlAttr(fontFamily)}"/>
+        <w:sz w:val="${halfPts}"/>
+        <w:szCs w:val="${halfPts}"/>
+      </w:rPr>
+      <w:fldChar w:fldCharType="separate"/>
+    </w:r>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="${escapeXmlAttr(fontFamily)}" w:hAnsi="${escapeXmlAttr(fontFamily)}" w:cs="${escapeXmlAttr(fontFamily)}"/>
+        <w:sz w:val="${halfPts}"/>
+        <w:szCs w:val="${halfPts}"/>
+      </w:rPr>
+      <w:t>1</w:t>
+    </w:r>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="${escapeXmlAttr(fontFamily)}" w:hAnsi="${escapeXmlAttr(fontFamily)}" w:cs="${escapeXmlAttr(fontFamily)}"/>
+        <w:sz w:val="${halfPts}"/>
+        <w:szCs w:val="${halfPts}"/>
+      </w:rPr>
+      <w:fldChar w:fldCharType="end"/>
+    </w:r>
+  </w:p>
+</w:ftr>`;
+}
+
+function escapeXmlAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+/**
+ * Installs real Word PAGE field footers, [Content_Types].xml overrides,
+ * word/_rels/document.xml.rels relationships, w:footerReference, w:titlePg,
+ * and section-specific w:pgNumType transitions.
+ */
+export async function applyVisiblePageNumbering(
+  pkg: LoadedDocxPackage,
+  rules: FormattingRuleSet
+): Promise<{ sectionsUpdated: number }> {
+  const doc = pkg.documentXmlDoc;
+  const root = doc.documentElement;
+  if (!root.getAttribute("xmlns:r")) {
+    root.setAttribute("xmlns:r", R_NS);
+  }
+
+  const alignment = rules.pageNumbering.position === "footer-right" ? "right" : "center";
+  const fontFamily = rules.body.fontFamily || "Times New Roman";
+  const fontSizePt = rules.body.fontSizePt || 12;
+
+  const footerPathPrelim = "word/footer_prelim.xml";
+  const footerPathMain = "word/footer_main.xml";
+  const footerXml = buildPageNumberFooterXml(fontFamily, fontSizePt, alignment);
+
+  pkg.extraXmlParts.set(footerPathPrelim, footerXml);
+  pkg.extraXmlParts.set(footerPathMain, footerXml);
+
+  // 1. Update [Content_Types].xml
+  const ctEntry = pkg.zip.file("[Content_Types].xml");
+  if (ctEntry) {
+    const ctXmlStr = await ctEntry.async("string");
+    const ctDoc = parseXml(ctXmlStr);
+    const typesRoot = ctDoc.documentElement;
+    ensureContentTypeOverride(ctDoc, typesRoot, `/${footerPathPrelim}`, FOOTER_CONTENT_TYPE);
+    ensureContentTypeOverride(ctDoc, typesRoot, `/${footerPathMain}`, FOOTER_CONTENT_TYPE);
+    pkg.extraXmlParts.set("[Content_Types].xml", serializeXml(ctDoc));
+  }
+
+  // 2. Update word/_rels/document.xml.rels
+  const relsEntry = pkg.zip.file("word/_rels/document.xml.rels");
+  const relsXmlStr = relsEntry
+    ? await relsEntry.async("string")
+    : `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>`;
+  const relsDoc = parseXml(relsXmlStr);
+  const relsRoot = relsDoc.documentElement;
+
+  const prelimRelId = ensureRelationship(
+    relsDoc,
+    relsRoot,
+    FOOTER_REL_TYPE,
+    "footer_prelim.xml"
+  );
+  const mainRelId = ensureRelationship(
+    relsDoc,
+    relsRoot,
+    FOOTER_REL_TYPE,
+    "footer_main.xml"
+  );
+  pkg.extraXmlParts.set("word/_rels/document.xml.rels", serializeXml(relsDoc));
+
+  // 3. Attach w:footerReference, w:titlePg, and w:pgNumType to w:sectPr elements
+  const sectPrs = getDescendantsByTagName(doc, "sectPr");
+  const totalSections = sectPrs.length;
+
+  sectPrs.forEach((sectPr, idx) => {
+    // Remove existing default footerReference to avoid duplicates
+    const existingFooters = getChildElementsByTagName(sectPr, "footerReference");
+    for (const f of existingFooters) {
+      if ((f.getAttribute("w:type") || f.getAttribute("type")) === "default") {
+        sectPr.removeChild(f);
+      }
+    }
+
+    const isLastSection = idx === totalSections - 1;
+    const isPrelimSection = totalSections > 1 && !isLastSection;
+
+    const footerRef = getOrCreateWChild(sectPr, doc, "footerReference", SECTPR_CHILD_ORDER);
+    setWAttr(footerRef, "type", "default");
+    footerRef.setAttribute("r:id", isPrelimSection ? prelimRelId : mainRelId);
+
+    // Suppress page number on first page (Title Page) of first section
+    if (idx === 0 && rules.pageNumbering.suppressOnFirstPage) {
+      getOrCreateWChild(sectPr, doc, "titlePg", SECTPR_CHILD_ORDER);
+    }
+
+    const pgNumType = getOrCreateWChild(sectPr, doc, "pgNumType", SECTPR_CHILD_ORDER);
+    if (isPrelimSection) {
+      const prelimFmt =
+        rules.pageNumbering.preliminaryFormat === "decimal" ? "decimal" : "lowerRoman";
+      setWAttr(pgNumType, "fmt", prelimFmt);
+    } else {
+      setWAttr(pgNumType, "fmt", "decimal");
+      // Restart at 1 on Chapter 1 if preliminary section used lowerRoman
+      if (totalSections > 1 && rules.pageNumbering.preliminaryFormat === "lowerRoman") {
+        setWAttr(pgNumType, "start", "1");
+      }
+    }
+  });
+
+  return { sectionsUpdated: totalSections };
+}
+
+function ensureContentTypeOverride(
+  ctDoc: Document,
+  typesRoot: Element,
+  partName: string,
+  contentType: string
+): void {
+  const overrides = Array.from(typesRoot.getElementsByTagName("Override"));
+  const exists = overrides.some((el) => el.getAttribute("PartName") === partName);
+  if (exists) return;
+  const ns = typesRoot.namespaceURI || "http://schemas.openxmlformats.org/package/2006/content-types";
+  const ov = ctDoc.createElementNS(ns, "Override");
+  ov.setAttribute("PartName", partName);
+  ov.setAttribute("ContentType", contentType);
+  typesRoot.appendChild(ov);
+}
+
+function ensureRelationship(
+  relsDoc: Document,
+  relsRoot: Element,
+  type: string,
+  target: string
+): string {
+  const rels = Array.from(relsRoot.getElementsByTagName("Relationship"));
+  const existing = rels.find(
+    (el) => el.getAttribute("Target") === target && el.getAttribute("Type") === type
+  );
+  if (existing) {
+    return existing.getAttribute("Id") || "rIdFooter";
+  }
+
+  let maxNum = 10;
+  for (const r of rels) {
+    const id = r.getAttribute("Id") || "";
+    const m = id.match(/^rId(\d+)$/);
+    if (m) {
+      maxNum = Math.max(maxNum, parseInt(m[1], 10));
+    }
+  }
+  const newId = `rId${maxNum + 1}`;
+  const ns =
+    relsRoot.namespaceURI || "http://schemas.openxmlformats.org/package/2006/relationships";
+  const rel = relsDoc.createElementNS(ns, "Relationship");
+  rel.setAttribute("Id", newId);
+  rel.setAttribute("Type", type);
+  rel.setAttribute("Target", target);
+  relsRoot.appendChild(rel);
+  return newId;
+}

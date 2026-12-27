@@ -1,0 +1,155 @@
+{
+  "id": "texas-am",
+  "slug": "texas-am",
+  "universityName": "Texas A&M University",
+  "abbreviation": "TAMU",
+  "country": "United States",
+  "campus": "College Station, TX",
+  "graduateSchool": "Graduate and Professional School (Thesis & Dissertation Services)",
+  "department": "All Graduate Programs (Thesis, Dissertation, Record of Study)",
+  "degreeProgram": "Master's Thesis / PhD Dissertation / Record of Study",
+  "guidelineVersion": "TAMU TDS Formatting Guidelines (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "Texas A&M Graduate and Professional School — Writing Tools & Word Templates",
+  "officialSourceUrl": "https://grad.tamu.edu/degree-completion/thesis-and-dissertation/writing-tools/index.html",
+  "officialTemplateUrl": "https://grad.tamu.edu/degree-completion/thesis-and-dissertation/writing-tools/word-templates-and-instructions-for-theses-dissertations-and-records-of-study.html",
+  "requiresOfficialTemplate": false,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Journal / Discipline-specific style (Author-maintained)",
+  "notes": [
+    "Texas A&M strongly encourages (not strictly mandates) using its official Word templates (preset with Arial 12 pt for digital accessibility) or LaTeX templates (EB Garamond).",
+    "Margins must be at least 1.0\" and at most 2.0\" on all sides; left/right margins may differ if consistent.",
+    "Body text must be double-spaced (2.0x) and consistently either left-aligned or justified."
+  ],
+  "ambiguousRequirements": [
+    "Left and right margins do not need to be equal, provided all margins stay between 1.0\" and 2.0\".",
+    "Either left-aligned or justified body paragraphs are permitted, as long as the choice is consistent throughout."
+  ],
+  "unsupportedRequirements": [
+    "WCAG PDF digital accessibility tagging and alt-text verification",
+    "Official TAMU Title Page / Copyright Page exact vertical spacing from TDS Word templates",
+    "Table cell font exceptions down to 7 pt"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "US Letter (8.5\" × 11\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "1.0\" minimum to 2.0\" maximum on all sides", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "Single consistent font (Arial default in Word template, 12 pt)", "support": "auto_correct" },
+    { "label": "Line Spacing & Alignment", "requirement": "Double-spaced (2.0x), consistently left-aligned or justified", "support": "auto_correct" },
+    { "label": "Preliminary Pages & Numbering", "requirement": "Lower-case Roman (ii, iii...) for preliminaries; Arabic (1, 2...) for body", "support": "check_only" },
+    { "label": "Accessibility & Official Template", "requirement": "WCAG PDF accessibility tags & official TDS template structure", "support": "manual_review" }
+  ],
+  "rules": {
+    "id": "texas-am",
+    "name": "Texas A&M University — Thesis & Dissertation",
+    "description": "US Letter, 1.0\"–2.0\" margins, 12 pt Arial (or single consistent font), 2.0x double-spaced, left or justified alignment.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "minMarginInches": 1.0,
+        "maxMarginInches": 2.0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Arial",
+      "allowedFontFamilies": ["Arial", "Times New Roman", "EB Garamond", "Georgia", "Calibri"],
+      "fontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Arial",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Arial",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Arial",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Arial",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 12
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Arial",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "left"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": false,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

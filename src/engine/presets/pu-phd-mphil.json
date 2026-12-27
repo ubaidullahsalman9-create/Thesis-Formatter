@@ -1,0 +1,147 @@
+{
+  "id": "pu-phd-mphil",
+  "slug": "university-of-the-punjab-mphil-phd",
+  "universityName": "University of the Punjab (PU)",
+  "country": "Pakistan",
+  "department": "Directorate of Studies / DPCC (Annex-IV General Guidelines)",
+  "degreeProgram": "MPhil / PhD Thesis",
+  "guidelineVersion": "PU Annex-IV Thesis Preparation Guidelines (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "University of the Punjab Official Thesis Guidelines (pu.edu.pk)",
+  "officialSourceUrl": "https://pu.edu.pk/",
+  "isPublic": false,
+  "isDemonstrationPreset": false,
+  "citationStyle": "APA / Turabian / Scientific Style (Faculty-dependent)",
+  "notes": [
+    "Follows University of the Punjab Annex-IV / DPCC guidelines: A4 paper, double-spaced (2.0x) body text, single-spaced abstract, footnotes, and references.",
+    "Left margin is 1.5 in (binding edge); right margin 0.75 in; top and bottom 1.0 in."
+  ],
+  "ambiguousRequirements": [
+    "Annex-IV specifies ranges for margins (Left 1.25–1.5 in, Top/Bottom 0.75–1.0 in, Outer/Right 0.5–0.75 in); this preset uses Left 1.5 in, Top/Bottom 1.0 in, Right 0.75 in.",
+    "Some departments (e.g., IER, IBIT, or Sciences) permit 1.5x line spacing or alternative fonts like Calibri/Georgia."
+  ],
+  "unsupportedRequirements": [
+    "Paper weight (minimum 80g A4) and one-sided archival printing requirements",
+    "Departmental binding color and spine lettering",
+    "Manual verification of APA / Turabian citation punctuation"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "A4 (8.27\" × 11.69\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "Left 1.5\", Top/Bottom 1.0\", Right 0.75\"", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "Times New Roman, 12 pt, Double-spaced (2.0x), 0.5\" first-line indent", "support": "auto_correct" },
+    { "label": "Abstract", "requirement": "Single-spaced (1.0x), Times New Roman 12 pt", "support": "auto_correct" },
+    { "label": "Headings", "requirement": "H1 14 pt Bold, H2 12 pt Bold, H3 12 pt Italic", "support": "auto_correct" },
+    { "label": "References & Captions", "requirement": "Single-spaced (1.0x) with 0.5\" hanging indent", "support": "auto_correct" },
+    { "label": "Preliminary Pages & Numbering", "requirement": "Roman numerals for preliminaries; Arabic numerals for main text", "support": "check_only" },
+    { "label": "Paper & Physical Printing", "requirement": "80g A4 paper, one-sided printing", "support": "unsupported" }
+  ],
+  "rules": {
+    "id": "pu-phd-mphil",
+    "name": "University of the Punjab — MPhil / PhD Thesis",
+    "description": "A4, Left 1.5 in / Right 0.75 in / Top & Bottom 1.0 in, Times New Roman 12 pt, Double-spaced (2.0x) body, Single-spaced abstract & references.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.5,
+        "rightInches": 0.75,
+        "gutterInches": 0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "justify",
+      "lineSpacing": 2.0,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 8,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": false,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 1.0,
+      "alignment": "justify"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 6
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": true,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

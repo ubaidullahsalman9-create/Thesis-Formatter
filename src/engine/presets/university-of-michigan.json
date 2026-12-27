@@ -1,0 +1,157 @@
+{
+  "id": "university-of-michigan",
+  "slug": "university-of-michigan",
+  "universityName": "University of Michigan",
+  "abbreviation": "UMich (Rackham)",
+  "country": "United States",
+  "campus": "Ann Arbor, MI",
+  "graduateSchool": "Rackham Graduate School",
+  "department": "All Rackham Doctoral & Master's Programs",
+  "degreeProgram": "PhD Dissertation / Master's Thesis",
+  "guidelineVersion": "Rackham Dissertation Handbook & Formatting Guidelines (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "Rackham Graduate School — Formatting Guidelines",
+  "officialSourceUrl": "https://rackham.umich.edu/navigating-your-degree/formatting-guidelines/",
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Discipline-specific style (Author-maintained)",
+  "notes": [
+    "Standard margins must be at least 1.0\" on all four sides; 2.0\" top margin on the Title Page and first page of each chapter/major section.",
+    "Body text: 12 pt black font (Times New Roman or Arial recommended), 1.5x or 2.0x line spacing.",
+    "Headings must not exceed 16 pt; footnotes/captions/tables must be at least 9 pt."
+  ],
+  "ambiguousRequirements": [
+    "Both 1.5x and 2.0x (double) line spacing are accepted for body text.",
+    "The 2.0\" top margin on the first page of each chapter requires section-level or paragraph-spacing configuration in Word."
+  ],
+  "unsupportedRequirements": [
+    "Automatic 2.0\" top-margin enforcement only on Title Page and chapter-opening pages (requires per-chapter section breaks in Word)",
+    "Digital accessibility compliance: PDF Document Title metadata, image Alt Text, and Word/Acrobat accessibility checker",
+    "Font embedding verification inside exported single-PDF submission"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "US Letter (8.5\" × 11\")", "support": "auto_correct" },
+    { "label": "Standard Margins", "requirement": "At least 1.0\" on all four sides", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "12 pt black font (Times New Roman, Times, Arial, Georgia), 1.5x or 2.0x spacing", "support": "auto_correct" },
+    { "label": "Headings", "requirement": "Consistent structural hierarchy (Heading 1–3), max 16 pt", "support": "auto_correct" },
+    { "label": "Front Matter & Body Numbering", "requirement": "Title page unnumbered; Roman (ii, iii...) front matter; Arabic (1, 2...) centered footer", "support": "check_only" },
+    { "label": "Chapter-Opening 2\" Top Margin", "requirement": "2.0\" top margin on Title Page and first page of each chapter/major section", "support": "manual_review" },
+    { "label": "PDF & Accessibility", "requirement": "Embedded fonts, PDF Document Title property, and image Alt Text", "support": "unsupported" }
+  ],
+  "rules": {
+    "id": "university-of-michigan",
+    "name": "University of Michigan (Rackham) — Dissertation",
+    "description": "US Letter, >=1.0 in margins, 12 pt Times New Roman / Arial, 1.5x or 2.0x spacing, H1 <= 16 pt, centered footer pagination.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "footerInches": 0.5,
+        "titlePageTopMarginInches": 2.0,
+        "chapterOpeningTopMarginInches": 2.0,
+        "minMarginInches": 1.0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": ["Times New Roman", "Times", "Arial", "Georgia"],
+      "fontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "allowedLineSpacings": [1.5, 2.0],
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 16,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 12
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": false,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

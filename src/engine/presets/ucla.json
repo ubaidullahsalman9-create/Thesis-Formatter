@@ -1,0 +1,151 @@
+{
+  "id": "ucla",
+  "slug": "ucla",
+  "universityName": "University of California, Los Angeles",
+  "abbreviation": "UCLA",
+  "country": "United States",
+  "campus": "Los Angeles, CA",
+  "graduateSchool": "UCLA Division of Graduate Education",
+  "department": "All Graduate Programs (Master's Thesis & PhD Dissertation)",
+  "degreeProgram": "Master's Thesis / PhD Dissertation",
+  "guidelineVersion": "UCLA ETD Formatting Manual (Verified 2026)",
+  "verifiedAt": "2026-12-24",
+  "officialSource": "UCLA Division of Graduate Education — Thesis & Dissertation Filing Requirements",
+  "officialSourceUrl": "https://grad.ucla.edu/academics/graduate-study/thesis-and-dissertation-filing-requirements/",
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Discipline-specific style (Author-maintained)",
+  "notes": [
+    "At least 1.0\" margins on all four sides (all text, figures, and tables must fit within margins).",
+    "12 pt standard body text (11 pt accepted for Arial/Helvetica; never 10 pt or smaller for body).",
+    "Double-spaced (2.0x) body text; single-spaced block quotes, footnotes, captions, and references (with blank line between entries)."
+  ],
+  "ambiguousRequirements": [
+    "11 pt is accepted for clean sans-serif fonts such as Arial or Helvetica, while 12 pt is standard for serif fonts."
+  ],
+  "unsupportedRequirements": [
+    "Bottom-center page number minimum 0.75\" from bottom edge (footer distance verification in Word)",
+    "Font embedding verification in exported PDF for ProQuest / eScholarship"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "US Letter (8.5\" × 11\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "At least 1.0\" on all four sides", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "12 pt (or 11 pt Arial/Helvetica); Times New Roman, Garamond, Arial, Georgia", "support": "auto_correct" },
+    { "label": "Line Spacing", "requirement": "Double-spaced (2.0x) body; single-spaced references & captions", "support": "auto_correct" },
+    { "label": "Pagination", "requirement": "Title page unnumbered (counted as i); Roman (ii, iii...) Abstract+; Arabic (1, 2...) Chapter 1+", "support": "check_only" }
+  ],
+  "rules": {
+    "id": "ucla",
+    "name": "UCLA — Thesis & Dissertation",
+    "description": "US Letter, >=1.0 in margins, 12 pt Times New Roman (11–12 pt allowed), 2.0x double-spaced body, single-spaced references & captions.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "minMarginInches": 1.0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": ["Times New Roman", "Garamond", "Georgia", "Arial", "Helvetica", "Courier New"],
+      "fontSizePt": 12,
+      "minFontSizePt": 11,
+      "maxFontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 12
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireDeclaration": false,
+      "requireCertificate": true,
+      "requireAcknowledgements": true,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": true,
+      "requireListOfTables": true,
+      "requireAppendicesSupport": true
+    }
+  }
+}

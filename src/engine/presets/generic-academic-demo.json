@@ -1,0 +1,105 @@
+{
+  "id": "generic-academic-demo",
+  "slug": "generic-academic-demonstration",
+  "universityName": "Generic Academic Thesis (Demonstration Preset)",
+  "country": "International",
+  "department": "All Departments (Demonstration)",
+  "degreeProgram": "Master's / Doctoral Thesis",
+  "guidelineVersion": "Demo v1.0",
+  "officialSource": "Generic Academic Demonstration Configuration (Not affiliated with any university)",
+  "isDemonstrationPreset": true,
+  "citationStyle": "Author-maintained (Hanging indent 0.5 in)",
+  "notes": [
+    "This is a clearly labeled demonstration preset for testing and general academic formatting.",
+    "Always verify your specific university or department handbook before final submission."
+  ],
+  "rules": {
+    "id": "generic-academic-demo",
+    "name": "Generic Academic Thesis (Demonstration Preset)",
+    "description": "A4 portrait, 1.25 in left binding margin, 1.0 in top/bottom/right margins, Times New Roman 12 pt, 1.5x line spacing, justified body text.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "A4",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.25,
+        "rightInches": 1.0,
+        "gutterInches": 0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "justify",
+      "lineSpacing": 1.5,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 6,
+      "firstLineIndentInches": 0
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 16,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 18,
+        "spaceAfterPt": 8,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 14,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.15,
+      "spaceAfterPt": 6
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": true,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": false,
+      "position": "footer-center",
+      "suppressOnFirstPage": true
+    }
+  }
+}
