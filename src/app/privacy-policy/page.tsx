@@ -145,11 +145,10 @@ export default function PrivacyPolicyPage() {
               7. Analytics
             </h2>
             <p className="mt-1.5">
-              Optional usage analytics in {SITE_CONFIG.brandName} are currently
-              disabled by default. If privacy-friendly analytics are enabled in the
-              future, they will be configured to record only aggregate interaction events
-              and will never collect filenames, thesis titles, student names, or
-              document contents.
+              {SITE_CONFIG.brandName} uses Google Tag (<code>GTM-5ZJVWC4C</code>) and
+              Google Analytics to measure aggregate website traffic and page visits.
+              Your uploaded Word documents, filenames, thesis titles, student names, and
+              manuscript contents are never transmitted to analytics services.
             </p>
           </section>
 
