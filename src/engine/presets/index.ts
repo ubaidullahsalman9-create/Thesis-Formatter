@@ -7,6 +7,7 @@ import osuRaw from "./ohio-state.json";
 import uclaRaw from "./ucla.json";
 import purdueRaw from "./purdue.json";
 import uscRaw from "./usc.json";
+import pennStateRaw from "./penn-state.json";
 import genericDemoRaw from "./generic-academic-demo.json";
 import nustRaw from "./nust-ms-phd.json";
 import comsatsRaw from "./comsats-ms-phd.json";
@@ -21,6 +22,7 @@ const RAW_ALL_PRESETS = [
   uclaRaw,
   purdueRaw,
   uscRaw,
+  pennStateRaw,
   genericDemoRaw,
   // Preserved internally; hidden from public selector, SEO pages, and sitemap until approved
   nustRaw,
@@ -59,7 +61,9 @@ export function searchUniversityPresets(
     return (
       p.universityName.toLowerCase().includes(q) ||
       (p.abbreviation || "").toLowerCase().includes(q) ||
+      (p.aliases || []).some((a) => a.toLowerCase().includes(q)) ||
       (p.campus || "").toLowerCase().includes(q) ||
+      (p.state || "").toLowerCase().includes(q) ||
       (p.graduateSchool || "").toLowerCase().includes(q) ||
       (p.department || "").toLowerCase().includes(q) ||
       (p.degreeProgram || "").toLowerCase().includes(q) ||

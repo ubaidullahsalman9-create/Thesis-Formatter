@@ -6,7 +6,7 @@ import { UNIVERSITY_PRESETS, getPresetBySlug } from "@/engine/presets";
 import { SITE_CONFIG } from "@/config/site";
 
 export function generateStaticParams() {
-  return UNIVERSITY_PRESETS.map((p) => ({
+  return UNIVERSITY_PRESETS.filter((p) => p.slug !== "penn-state").map((p) => ({
     "university-name": p.slug,
   }));
 }

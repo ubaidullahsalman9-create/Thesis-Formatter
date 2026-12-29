@@ -175,6 +175,7 @@ export function analyzeDocxAgainstRules(
   if (rules.preliminaryPages) {
     const prelimChecks: Array<[boolean, AcademicSectionKind, string]> = [
       [rules.preliminaryPages.requireTitlePage, "title_page", "Title Page"],
+      [rules.preliminaryPages.requireCommitteePage, "committee_page", "Committee Page"],
       [rules.preliminaryPages.requireDeclaration, "declaration", "Author's Declaration"],
       [rules.preliminaryPages.requireCertificate, "certificate", "Certificate of Approval"],
       [rules.preliminaryPages.requireAcknowledgements, "acknowledgements", "Acknowledgements"],
@@ -182,6 +183,7 @@ export function analyzeDocxAgainstRules(
       [rules.preliminaryPages.requireTableOfContents, "table_of_contents", "Table of Contents"],
       [rules.preliminaryPages.requireListOfFigures, "list_of_figures", "List of Figures"],
       [rules.preliminaryPages.requireListOfTables, "list_of_tables", "List of Tables"],
+      [rules.preliminaryPages.requireVita, "vita", "Vita"],
     ];
 
     for (const [required, key, label] of prelimChecks) {
@@ -200,6 +202,68 @@ export function analyzeDocxAgainstRules(
         actual: found ? "Detected" : "Not detected",
         location: "Preliminary Pages",
         affectedCount: found ? 0 : 1,
+      });
+    }
+
+    // Penn State / Committee Page quality checks (never fabricate or silently alter)
+    if (rules.preliminaryPages.requireCommitteePage && structure.detectedSections.committee_page) {
+      const prelimTexts = classified
+        .slice(0, 60)
+        .filter((p) => p.role === "preliminary" || p.role === "body")
+        .map((p) => p.text);
+      const hasProhibitedTitle = prelimTexts.some((t) => /\b(Dr\.|Ph\.?D\.?)\b/.test(t));
+      const hasSignatureLine = prelimTexts.some((t) => /_{4,}/.test(t));
+      if (hasProhibitedTitle || hasSignatureLine) {
+        issues.push({
+          id: "committee-page-review",
+          ruleKey: "preliminaryPages.committee_page",
+          category: "headings",
+          status: "requires_manual_review",
+          title: "Committee page formatting review",
+          description: [
+            hasProhibitedTitle
+              ? 'Detected "Dr." or "Ph.D." title on preliminary pages — Penn State prohibits "Dr." and "Ph.D." on the Committee Page.'
+              : null,
+            hasSignatureLine
+              ? "Detected signature line underscores — Penn State electronic submissions must not include signatures on the Committee Page."
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" "),
+          expected: "Committee names with professorial titles only; no signatures",
+          actual: "Requires manual review",
+          location: "Committee Page (page ii)",
+          affectedCount: 1,
+        });
+      }
+    }
+
+    // Vita placement & numbering reminder when Vita is present or required
+    if (structure.detectedSections.vita) {
+      const vitaIdx = classified.findIndex((p) =>
+        /^(vita|curriculum vitae)$/i.test(p.text.trim())
+      );
+      const lastMainIdx = classified.reduce(
+        (acc, p) =>
+          p.role === "heading1" && !/^(vita|curriculum vitae)$/i.test(p.text.trim())
+            ? Math.max(acc, p.index)
+            : acc,
+        -1
+      );
+      const isLast = vitaIdx > lastMainIdx;
+      issues.push({
+        id: "vita-placement-numbering",
+        ruleKey: "preliminaryPages.vita",
+        category: "pageNumbering",
+        status: isLast ? "requires_manual_review" : "needs_correction",
+        title: "Vita placement, length & unnumbered check",
+        description: isLast
+          ? "Vita detected at the end of the manuscript. Verify in Microsoft Word that it is maximum 1 page, has no page number, and is excluded from the Table of Contents."
+          : "Vita appears before later chapter/section headings. Penn State requires the Vita to be the final unnumbered page of a doctoral dissertation.",
+        expected: "Final page, unnumbered, max 1 page, excluded from TOC",
+        actual: isLast ? "Placed at end (verify unnumbered in Word)" : "Not at end of document",
+        location: "Back Matter (Vita)",
+        affectedCount: isLast ? 0 : 1,
       });
     }
   }
@@ -240,8 +304,29 @@ export function analyzeDocxAgainstRules(
   if (rules.pageNumbering.enabled) {
     const sectPrs = getDescendantsByTagName(pkg.documentXmlDoc, "sectPr");
     const hasAllFooterRefs = sectPrs.every(
-      (s) => getFirstChildByTagName(s, "footerReference") !== null
+      (s) =>
+        getFirstChildByTagName(s, "footerReference") !== null ||
+        (rules.pageNumbering.position === "header-right" &&
+          getFirstChildByTagName(s, "headerReference") !== null)
     );
+    const hasExistingHeaderRefs =
+      rules.pageNumbering.position !== "header-right" &&
+      sectPrs.some((s) => getFirstChildByTagName(s, "headerReference") !== null);
+    if (hasExistingHeaderRefs) {
+      issues.push({
+        id: "running-header-check",
+        ruleKey: "pageNumbering.headers",
+        category: "pageNumbering",
+        status: "requires_manual_review",
+        title: "Existing document headers detected",
+        description:
+          "Existing Word headers are preserved. If your university prohibits running headers (such as Penn State), remove any running header text manually in Microsoft Word.",
+        expected: "No disallowed running headers",
+        actual: "headerReference present in section properties",
+        location: "Document Headers",
+        affectedCount: 1,
+      });
+    }
     const formats = sectPrs.map((s) => {
       const pnt = getFirstChildByTagName(s, "pgNumType");
       return pnt ? getWAttr(pnt, "fmt") || "decimal" : "inherited";

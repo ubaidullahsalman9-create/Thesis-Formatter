@@ -72,6 +72,7 @@ export function WorkspaceApp({
   const [selectedPresetId, setSelectedPresetId] = useState<string>(
     UNIVERSITY_PRESETS[0].id
   );
+  const [degreeVariant, setDegreeVariant] = useState<"masters" | "doctoral">("masters");
   const [rules, setRules] = useState<FormattingRuleSet>(() =>
     structuredClone(UNIVERSITY_PRESETS[0].rules)
   );
@@ -128,18 +129,41 @@ export function WorkspaceApp({
   const [outputBytes, setOutputBytes] = useState<Uint8Array | null>(null);
   const [dragActive, setDragActive] = useState(false);
 
+  const applyDegreeVariantToRules = (
+    baseRules: FormattingRuleSet,
+    preset: (typeof UNIVERSITY_PRESETS)[number] | undefined,
+    variantKey: "masters" | "doctoral"
+  ): FormattingRuleSet => {
+    const cloned = structuredClone(baseRules);
+    const variant = preset?.degreeVariants?.[variantKey];
+    if (variant && cloned.preliminaryPages) {
+      if (variant.requireCommitteePage !== undefined) {
+        cloned.preliminaryPages.requireCommitteePage = variant.requireCommitteePage;
+      }
+      if (variant.requireVita !== undefined) {
+        cloned.preliminaryPages.requireVita = variant.requireVita;
+      }
+      cloned.name = `${preset?.abbreviation || preset?.universityName} — ${variant.label}`;
+    }
+    return cloned;
+  };
+
   useEffect(() => {
     initPortableXmlAdapter();
     workerRef.current = new DocxWorkerClient();
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const presetParam = params.get("preset");
+      const degreeParam = params.get("degree");
+      const initialDegree: "masters" | "doctoral" =
+        degreeParam === "doctoral" || degreeParam === "phd" ? "doctoral" : "masters";
+      setDegreeVariant(initialDegree);
       if (presetParam) {
         const found = UNIVERSITY_PRESETS.find((p) => p.id === presetParam);
         if (found) {
           setReqMode("preset");
           setSelectedPresetId(found.id);
-          setRules(structuredClone(found.rules));
+          setRules(applyDegreeVariantToRules(found.rules, found, initialDegree));
         }
       }
     }
@@ -466,10 +490,49 @@ export function WorkspaceApp({
             </select>
 
             {activePreset && (
-              <div className="rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-3 text-xs space-y-1">
+              <div className="rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-3 text-xs space-y-2">
                 <p className="font-medium text-[#0f172a]">
                   {activePreset.graduateSchool || activePreset.degreeProgram}
                 </p>
+                {activePreset.degreeVariants && (
+                  <div className="space-y-1">
+                    <span className="block text-[11px] font-medium text-[#64748b]">
+                      Document type
+                    </span>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {(["masters", "doctoral"] as const).map((key) => {
+                        const v = activePreset.degreeVariants?.[key];
+                        if (!v) return null;
+                        const active = degreeVariant === key;
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => {
+                              setDegreeVariant(key);
+                              const nextRules = applyDegreeVariantToRules(
+                                activePreset.rules,
+                                activePreset,
+                                key
+                              );
+                              setRules(nextRules);
+                              if (fileName && fileBytes) {
+                                runAnalysis(fileName, fileBytes, nextRules, manualOverrides, activePreset);
+                              }
+                            }}
+                            className={`rounded-md border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                              active
+                                ? "border-[#4338ca] bg-[#eef2ff] text-[#4338ca]"
+                                : "border-[#cbd5e1] bg-white text-[#334155] hover:bg-[#f1f5f9]"
+                            }`}
+                          >
+                            {v.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-3 text-[#334155]">
                   {activePreset.officialSourceUrl && (
                     <a

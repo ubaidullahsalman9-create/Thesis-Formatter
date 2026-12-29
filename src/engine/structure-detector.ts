@@ -23,6 +23,7 @@ export type ParagraphRole =
 
 export type AcademicSectionKind =
   | "title_page"
+  | "committee_page"
   | "declaration"
   | "certificate"
   | "acknowledgements"
@@ -32,7 +33,8 @@ export type AcademicSectionKind =
   | "list_of_tables"
   | "main_chapters"
   | "references"
-  | "appendices";
+  | "appendices"
+  | "vita";
 
 export interface ClassifiedParagraph {
   index: number;
@@ -107,6 +109,7 @@ export function classifyDocumentStructure(
 
   const detectedSections: Record<AcademicSectionKind, boolean> = {
     title_page: false,
+    committee_page: false,
     declaration: false,
     certificate: false,
     acknowledgements: false,
@@ -117,6 +120,7 @@ export function classifyDocumentStructure(
     main_chapters: false,
     references: false,
     appendices: false,
+    vita: false,
   };
 
   let activeSection:
@@ -157,6 +161,20 @@ export function classifyDocumentStructure(
       if (cleanMarker === "abstract") {
         activeSection = "abstract";
         detectedSections.abstract = true;
+      } else if (
+        cleanMarker === "committee" ||
+        cleanMarker === "committee page" ||
+        cleanMarker.includes("thesis committee") ||
+        cleanMarker.includes("dissertation committee") ||
+        cleanMarker.includes("committee on") ||
+        cleanMarker.includes("approved by the committee") ||
+        cleanMarker.includes("members of the committee")
+      ) {
+        activeSection = "preliminary";
+        detectedSections.committee_page = true;
+      } else if (cleanMarker === "vita" || cleanMarker === "curriculum vitae") {
+        activeSection = "appendix";
+        detectedSections.vita = true;
       } else if (
         cleanMarker.includes("declaration") ||
         cleanMarker.includes("author s declaration")

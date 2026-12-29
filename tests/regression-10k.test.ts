@@ -39,7 +39,7 @@ describe("10,000+ Word Realistic Thesis & Open XML Structural Regression Tests",
   it("installs real Word PAGE fields, footer relationships, Content_Types, titlePg, and section pgNumType across all 8 US presets", async () => {
     const originalBytes = await generateRealistic10kThesisDocx();
     const usPresets = UNIVERSITY_PRESETS.filter((p) => p.country === "United States");
-    expect(usPresets.length).toBe(8);
+    expect(usPresets.length).toBe(9);
 
     for (const preset of usPresets) {
       const pkg = await loadDocxPackage("realistic-10k.docx", originalBytes);
@@ -47,33 +47,38 @@ describe("10,000+ Word Realistic Thesis & Open XML Structural Regression Tests",
       const outBytes = await exportDocxPackage(pkg);
       const reloaded = await loadDocxPackage(`out-${preset.id}.docx`, outBytes);
 
-      // 1. Verify word/footer_prelim.xml & word/footer_main.xml exist and contain real PAGE field
-      const footerPrelim = reloaded.zip.file("word/footer_prelim.xml");
-      const footerMain = reloaded.zip.file("word/footer_main.xml");
-      expect(footerPrelim).not.toBeNull();
-      expect(footerMain).not.toBeNull();
+      const useHeader = preset.rules.pageNumbering.position === "header-right";
+      const partPrelimName = useHeader ? "header_prelim.xml" : "footer_prelim.xml";
+      const partMainName = useHeader ? "header_main.xml" : "footer_main.xml";
+      const refTagName = useHeader ? "headerReference" : "footerReference";
 
-      const footerXmlStr = await footerMain!.async("string");
-      expect(footerXmlStr).toContain("w:fldChar");
-      expect(footerXmlStr).toContain("PAGE");
+      // 1. Verify word/{footer|header}_prelim.xml & word/{footer|header}_main.xml exist and contain real PAGE field
+      const partPrelim = reloaded.zip.file(`word/${partPrelimName}`);
+      const partMain = reloaded.zip.file(`word/${partMainName}`);
+      expect(partPrelim).not.toBeNull();
+      expect(partMain).not.toBeNull();
 
-      // 2. Verify [Content_Types].xml and word/_rels/document.xml.rels register the footers
+      const partXmlStr = await partMain!.async("string");
+      expect(partXmlStr).toContain("w:fldChar");
+      expect(partXmlStr).toContain("PAGE");
+
+      // 2. Verify [Content_Types].xml and word/_rels/document.xml.rels register the parts
       const ctStr = await reloaded.zip.file("[Content_Types].xml")!.async("string");
-      expect(ctStr).toContain("/word/footer_prelim.xml");
-      expect(ctStr).toContain("/word/footer_main.xml");
+      expect(ctStr).toContain(`/word/${partPrelimName}`);
+      expect(ctStr).toContain(`/word/${partMainName}`);
 
       const relsStr = await reloaded.zip
         .file("word/_rels/document.xml.rels")!
         .async("string");
-      expect(relsStr).toContain("footer_prelim.xml");
-      expect(relsStr).toContain("footer_main.xml");
+      expect(relsStr).toContain(partPrelimName);
+      expect(relsStr).toContain(partMainName);
 
-      // 3. Verify w:sectPr has w:footerReference, w:titlePg, and correct w:pgNumType
+      // 3. Verify w:sectPr has w:footerReference/w:headerReference, w:titlePg, and correct w:pgNumType
       const sectPrs = getDescendantsByTagName(reloaded.documentXmlDoc, "sectPr");
       expect(sectPrs.length).toBe(2);
-      expect(getFirstChildByTagName(sectPrs[0], "footerReference")).not.toBeNull();
+      expect(getFirstChildByTagName(sectPrs[0], refTagName)).not.toBeNull();
       expect(getFirstChildByTagName(sectPrs[0], "titlePg")).not.toBeNull();
-      expect(getFirstChildByTagName(sectPrs[1], "footerReference")).not.toBeNull();
+      expect(getFirstChildByTagName(sectPrs[1], refTagName)).not.toBeNull();
 
       const prelimFmt = getWAttr(
         getFirstChildByTagName(sectPrs[0], "pgNumType")!,

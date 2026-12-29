@@ -121,7 +121,7 @@ describe("US University Formatting Presets (Batch 1 & Batch 2)", () => {
 
   it("formats all 8 US university presets cleanly and preserves text", async () => {
     const usPresets = UNIVERSITY_PRESETS.filter((p) => p.country === "United States");
-    expect(usPresets.length).toBe(8);
+    expect(usPresets.length).toBe(9);
 
     const bytes = await buildUsThesisDocx({
       font: "Calibri",

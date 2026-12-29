@@ -116,6 +116,7 @@ export const PageNumberingRuleSchema = z.object({
 
 export const PreliminaryPagesRuleSchema = z.object({
   requireTitlePage: z.boolean().default(false),
+  requireCommitteePage: z.boolean().default(false),
   requireCopyrightPage: z.boolean().default(false),
   requireDeclaration: z.boolean().default(false),
   requireCertificate: z.boolean().default(false),
@@ -124,6 +125,7 @@ export const PreliminaryPagesRuleSchema = z.object({
   requireTableOfContents: z.boolean().default(false),
   requireListOfFigures: z.boolean().default(false),
   requireListOfTables: z.boolean().default(false),
+  requireVita: z.boolean().default(false),
   requireAppendicesSupport: z.boolean().default(false),
   preliminaryOrder: z.array(z.string()).optional(),
 });
@@ -155,16 +157,32 @@ export const UniversityRequirementItemSchema = z.object({
   support: RuleCapabilitySchema,
 });
 
+export const DegreeVariantSchema = z.object({
+  label: z.string(),
+  requireCommitteePage: z.boolean().optional(),
+  requireVita: z.boolean().optional(),
+  titlePageDegreeWord: z.string().optional(),
+  notes: z.array(z.string()).optional(),
+});
+
 export const UniversityPresetSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
   universityName: z.string().min(1),
   abbreviation: z.string().optional(),
+  aliases: z.array(z.string()).optional(),
   country: z.string().default("United States"),
+  state: z.string().optional(),
   campus: z.string().optional(),
   graduateSchool: z.string().optional(),
   department: z.string().optional(),
   degreeProgram: z.string().optional(),
+  degreeVariants: z
+    .object({
+      masters: DegreeVariantSchema.optional(),
+      doctoral: DegreeVariantSchema.optional(),
+    })
+    .optional(),
   guidelineVersion: z.string().min(1),
   verifiedAt: z.string().optional(),
   officialSource: z.string().min(1),

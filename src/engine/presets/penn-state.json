@@ -1,0 +1,223 @@
+{
+  "id": "penn-state",
+  "slug": "penn-state",
+  "universityName": "The Pennsylvania State University",
+  "abbreviation": "Penn State",
+  "aliases": [
+    "Penn State",
+    "PennState",
+    "PSU",
+    "Penn State University",
+    "Pennsylvania State University",
+    "The Pennsylvania State University",
+    "Fox Graduate School"
+  ],
+  "country": "United States",
+  "state": "Pennsylvania",
+  "campus": "University Park, PA",
+  "graduateSchool": "J. Jeffrey and Ann Marie Fox Graduate School",
+  "department": "All Graduate Programs (Master's Thesis & Doctoral Dissertation)",
+  "degreeProgram": "Master's Thesis / Doctoral Dissertation",
+  "degreeVariants": {
+    "masters": {
+      "label": "Master's Thesis",
+      "requireCommitteePage": true,
+      "requireVita": false,
+      "titlePageDegreeWord": "Thesis",
+      "notes": [
+        "Master's theses must include a Committee Page (page ii) with Thesis Advisor / Co-Advisor designations and no Committee Chair.",
+        "Vita is optional for Master's theses."
+      ]
+    },
+    "doctoral": {
+      "label": "Doctoral Dissertation",
+      "requireCommitteePage": true,
+      "requireVita": true,
+      "titlePageDegreeWord": "Dissertation",
+      "notes": [
+        "Doctoral dissertations must include a Committee Page (page ii) designating Dissertation Advisor / Co-Advisor and Committee Chair / Co-Chair.",
+        "A 1-page unnumbered Vita is mandatory at the end of all doctoral dissertations and must be excluded from the Table of Contents."
+      ]
+    }
+  },
+  "guidelineVersion": "Penn State Fox Graduate School Thesis & Dissertation Handbook (August 2026 Edition)",
+  "verifiedAt": "2026-12-29",
+  "officialSource": "The Pennsylvania State University — J. Jeffrey and Ann Marie Fox Graduate School, Office of Theses and Dissertations",
+  "officialSourceUrl": "https://gradschool.psu.edu/academics/theses-and-dissertations/",
+  "officialTemplateUrl": "https://gradschool.psu.edu/academics/theses-and-dissertations/thesis-and-dissertation-templates",
+  "requiresOfficialTemplate": false,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Discipline-specific scholarly style manual (APA / MLA / Chicago / IEEE / Journal style)",
+  "notes": [
+    "Handbook (Aug 2026, p. 9): US Letter (8.5\" × 11\") with 0.75\" or 1.0\" margins on all sides (official Word templates default to 1.0\"; wider left margin e.g. 1.5\" permitted for binding).",
+    "Handbook (Aug 2026, pp. 8–9): Standard typeface of 10, 11, or 12 pt for body text (official templates default to Times New Roman 11 pt); chapter headings and title up to 18 pt; reduced type (>=9 pt) allowed in tables, figures, and appendices.",
+    "Handbook (Aug 2026, p. 8): Single (1.0x), 1.5x, or double (2.0x) line spacing permitted for main text (official Word templates default to 2.0x).",
+    "Handbook (Aug 2026, pp. 9–10): Lowercase Roman numerals for front matter (title page counted as i and hidden; committee page ii; abstract iii); Arabic numerals starting at 1 on Chapter 1 and continuing through appendices.",
+    "Handbook (Aug 2026, pp. 9, 16): Page numbers may appear upper-right, lower-right, or centered top/bottom—never on the left side, with no running headers. Vita is mandatory for doctoral dissertations (unnumbered, max 1 page, last page) and optional for master's theses."
+  ],
+  "ambiguousRequirements": [
+    "Body font family is not restricted to a single typeface (Handbook p. 8 requires a 'standard typeface' of 10–12 pt; official Word templates use Times New Roman 11 pt).",
+    "Main text line spacing may be 1.0x, 1.5x, or 2.0x (Handbook p. 8); official templates default to 2.0x.",
+    "Margins of 0.75\" or 1.0\" (or wider left binding margin) are accepted (Handbook p. 9).",
+    "Page numbers may be placed upper-right, lower-right, or centered top/bottom (Handbook p. 9; official Word templates default to upper-right)."
+  ],
+  "unsupportedRequirements": [
+    "Exact 1-page length limit and unnumbered section isolation for the doctoral Vita must be verified in Microsoft Word",
+    "Committee Page faculty titles, exact LionPATH name matching, and absence of duplicate names/signatures require manual review",
+    "Table of Contents exclusions (Title Page, Committee Page, Abstract, Vita) and field updates (Ctrl+A then F9) require verification in Word",
+    "Fox Graduate School eTD format review, PDF export, and LionPATH committee approval"
+  ],
+  "requirementMatrix": [
+    { "label": "Page Size", "requirement": "US Letter (8.5\" × 11\")", "support": "auto_correct" },
+    { "label": "Margins", "requirement": "0.75\" to 1.0\" on all sides (wider left binding margin permitted)", "support": "auto_correct" },
+    { "label": "Body Typography", "requirement": "Standard typeface, 10–12 pt (template default: Times New Roman 11 pt)", "support": "auto_correct" },
+    { "label": "Line Spacing", "requirement": "Consistent 1.0x, 1.5x, or 2.0x spacing (template default: 2.0x)", "support": "auto_correct" },
+    { "label": "Chapter Headings", "requirement": "Up to 18 pt, new page per chapter, keep with following text", "support": "auto_correct" },
+    { "label": "Page Numbering", "requirement": "Roman front matter (i hidden, ii Committee, iii Abstract); Arabic 1+ main body; upper-right, lower-right, or centered", "support": "auto_correct" },
+    { "label": "Committee Page & Doctoral Vita", "requirement": "Committee Page (page ii, no signatures/Dr./Ph.D.); Doctoral Vita (mandatory, final page, unnumbered, <=1 page)", "support": "check_only" },
+    { "label": "TOC Exclusions & Word Fields", "requirement": "Exclude Title, Committee, Abstract, Vita from TOC; refresh fields in Word", "support": "manual_review" },
+    { "label": "eTD Format Review & PDF", "requirement": "Fox Graduate School eTD submission and committee sign-off", "support": "unsupported" }
+  ],
+  "rules": {
+    "id": "penn-state",
+    "name": "Penn State University — Thesis & Dissertation",
+    "description": "US Letter, 0.75\"–1.0\" margins (1.0\" default), 10–12 pt standard typeface (11 pt Times New Roman template default), 1.0x/1.5x/2.0x spacing, Roman front matter / Arabic main body.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "footerInches": 0.5,
+        "minMarginInches": 0.75,
+        "maxMarginInches": 1.5
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": [
+        "Times New Roman",
+        "Georgia",
+        "Garamond",
+        "Palatino",
+        "Cambria",
+        "Arial",
+        "Calibri",
+        "Helvetica"
+      ],
+      "fontSizePt": 11,
+      "minFontSizePt": 10,
+      "maxFontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "allowedLineSpacings": [1.0, 1.5, 2.0],
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineIndentInches": 0.5
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 11,
+        "bold": true,
+        "italic": true,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 11,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": true,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 6
+    },
+    "captions": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "header-right",
+      "suppressOnFirstPage": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireCommitteePage": true,
+      "requireCopyrightPage": false,
+      "requireDeclaration": false,
+      "requireCertificate": false,
+      "requireAcknowledgements": false,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": false,
+      "requireListOfTables": false,
+      "requireVita": false,
+      "requireAppendicesSupport": true,
+      "preliminaryOrder": [
+        "Title Page",
+        "Committee Page",
+        "Abstract",
+        "Table of Contents",
+        "List of Figures",
+        "List of Tables",
+        "Acknowledgements"
+      ]
+    }
+  }
+}

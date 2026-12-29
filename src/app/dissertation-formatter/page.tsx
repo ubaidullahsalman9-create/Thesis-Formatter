@@ -60,7 +60,7 @@ export default function DissertationFormatterPage() {
               </strong>{" "}
               Includes verified graduate school presets for UT Austin, Texas A&amp;M,
               University of Florida, University of Michigan (Rackham), Ohio State, UCLA,
-              Purdue, and USC.
+              Purdue, USC, and Penn State.
             </span>
           </li>
         </ul>

@@ -38,7 +38,9 @@ export function UniversityDirectoryClient({
       return (
         p.universityName.toLowerCase().includes(q) ||
         (p.abbreviation || "").toLowerCase().includes(q) ||
+        (p.aliases || []).some((a) => a.toLowerCase().includes(q)) ||
         (p.campus || "").toLowerCase().includes(q) ||
+        (p.state || "").toLowerCase().includes(q) ||
         (p.graduateSchool || "").toLowerCase().includes(q)
       );
     });

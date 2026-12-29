@@ -217,6 +217,10 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
         url: "https://support.microsoft.com/en-us/office/start-page-numbering-later-in-your-document-c73e3d55-d722-4bd0-886e-0b0bd0eb3f02",
       },
       {
+        label: "Penn State Fox Graduate School: Theses and Dissertations",
+        url: "https://gradschool.psu.edu/academics/theses-and-dissertations/",
+      },
+      {
         label: "USC Graduate School: Manuscript Formatting Guidelines",
         url: "https://graduateschool.usc.edu/current-students/thesis-dissertation-submission/manuscript-formatting-guidelines/",
       },
@@ -556,6 +560,10 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       {
         label: "University of Michigan Rackham: Formatting Guidelines",
         url: "https://rackham.umich.edu/navigating-your-degree/formatting-guidelines/",
+      },
+      {
+        label: "Penn State Fox Graduate School: Formatting Tips & Support",
+        url: "https://gradschool.psu.edu/academics/theses-and-dissertations/tips-support",
       },
       {
         label: "Texas A&M University: Thesis & Dissertation Writing Tools",

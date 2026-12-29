@@ -107,11 +107,11 @@ export async function buildRealisticUniversityThesisDocx(): Promise<Uint8Array> 
 
 describe("University Presets & Compliance Checker", () => {
   it("separates public US/international presets from internal presets", () => {
-    expect(UNIVERSITY_PRESETS.length).toBe(9);
-    expect(ALL_UNIVERSITY_PRESETS.length).toBe(12);
+    expect(UNIVERSITY_PRESETS.length).toBe(10);
+    expect(ALL_UNIVERSITY_PRESETS.length).toBe(13);
     expect(searchUniversityPresets("UT Austin").length).toBe(1);
     expect(searchUniversityPresets("TAMU").length).toBe(1);
-    expect(searchUniversityPresets("United States", "United States").length).toBe(8);
+    expect(searchUniversityPresets("United States", "United States").length).toBe(9);
     expect(searchUniversityPresets("Pakistan").length).toBe(0);
   });
 

@@ -16,15 +16,20 @@ const FOOTER_CONTENT_TYPE =
   "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml";
 const FOOTER_REL_TYPE =
   "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer";
+const HEADER_CONTENT_TYPE =
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml";
+const HEADER_REL_TYPE =
+  "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header";
 
-function buildPageNumberFooterXml(
+function buildPageNumberPartXml(
+  tag: "ftr" | "hdr",
   fontFamily: string,
   fontSizePt: number,
   alignment: "center" | "right"
 ): string {
   const halfPts = Math.round(fontSizePt * 2);
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:ftr xmlns:w="${W_NS}" xmlns:r="${R_NS}">
+<w:${tag} xmlns:w="${W_NS}" xmlns:r="${R_NS}">
   <w:p>
     <w:pPr>
       <w:jc w:val="${alignment}"/>
@@ -70,7 +75,7 @@ function buildPageNumberFooterXml(
       <w:fldChar w:fldCharType="end"/>
     </w:r>
   </w:p>
-</w:ftr>`;
+</w:${tag}>`;
 }
 
 function escapeXmlAttr(value: string): string {
@@ -96,16 +101,26 @@ export async function applyVisiblePageNumbering(
     root.setAttribute("xmlns:r", R_NS);
   }
 
-  const alignment = rules.pageNumbering.position === "footer-right" ? "right" : "center";
+  const useHeader = rules.pageNumbering.position === "header-right";
+  const alignment =
+    rules.pageNumbering.position === "footer-right" || useHeader ? "right" : "center";
   const fontFamily = rules.body.fontFamily || "Times New Roman";
   const fontSizePt = rules.body.fontSizePt || 12;
 
-  const footerPathPrelim = "word/footer_prelim.xml";
-  const footerPathMain = "word/footer_main.xml";
-  const footerXml = buildPageNumberFooterXml(fontFamily, fontSizePt, alignment);
+  const partPathPrelim = useHeader ? "word/header_prelim.xml" : "word/footer_prelim.xml";
+  const partPathMain = useHeader ? "word/header_main.xml" : "word/footer_main.xml";
+  const partXml = buildPageNumberPartXml(
+    useHeader ? "hdr" : "ftr",
+    fontFamily,
+    fontSizePt,
+    alignment
+  );
+  const contentType = useHeader ? HEADER_CONTENT_TYPE : FOOTER_CONTENT_TYPE;
+  const relType = useHeader ? HEADER_REL_TYPE : FOOTER_REL_TYPE;
+  const refTag = useHeader ? "headerReference" : "footerReference";
 
-  pkg.extraXmlParts.set(footerPathPrelim, footerXml);
-  pkg.extraXmlParts.set(footerPathMain, footerXml);
+  pkg.extraXmlParts.set(partPathPrelim, partXml);
+  pkg.extraXmlParts.set(partPathMain, partXml);
 
   // 1. Update [Content_Types].xml
   const ctEntry = pkg.zip.file("[Content_Types].xml");
@@ -113,8 +128,8 @@ export async function applyVisiblePageNumbering(
     const ctXmlStr = await ctEntry.async("string");
     const ctDoc = parseXml(ctXmlStr);
     const typesRoot = ctDoc.documentElement;
-    ensureContentTypeOverride(ctDoc, typesRoot, `/${footerPathPrelim}`, FOOTER_CONTENT_TYPE);
-    ensureContentTypeOverride(ctDoc, typesRoot, `/${footerPathMain}`, FOOTER_CONTENT_TYPE);
+    ensureContentTypeOverride(ctDoc, typesRoot, `/${partPathPrelim}`, contentType);
+    ensureContentTypeOverride(ctDoc, typesRoot, `/${partPathMain}`, contentType);
     pkg.extraXmlParts.set("[Content_Types].xml", serializeXml(ctDoc));
   }
 
@@ -129,25 +144,25 @@ export async function applyVisiblePageNumbering(
   const prelimRelId = ensureRelationship(
     relsDoc,
     relsRoot,
-    FOOTER_REL_TYPE,
-    "footer_prelim.xml"
+    relType,
+    useHeader ? "header_prelim.xml" : "footer_prelim.xml"
   );
   const mainRelId = ensureRelationship(
     relsDoc,
     relsRoot,
-    FOOTER_REL_TYPE,
-    "footer_main.xml"
+    relType,
+    useHeader ? "header_main.xml" : "footer_main.xml"
   );
   pkg.extraXmlParts.set("word/_rels/document.xml.rels", serializeXml(relsDoc));
 
-  // 3. Attach w:footerReference, w:titlePg, and w:pgNumType to w:sectPr elements
+  // 3. Attach w:footerReference / w:headerReference, w:titlePg, and w:pgNumType to w:sectPr elements
   const sectPrs = getDescendantsByTagName(doc, "sectPr");
   const totalSections = sectPrs.length;
 
   sectPrs.forEach((sectPr, idx) => {
-    // Remove existing default footerReference to avoid duplicates
-    const existingFooters = getChildElementsByTagName(sectPr, "footerReference");
-    for (const f of existingFooters) {
+    // Remove existing default reference of this type to avoid duplicates
+    const existingRefs = getChildElementsByTagName(sectPr, refTag);
+    for (const f of existingRefs) {
       if ((f.getAttribute("w:type") || f.getAttribute("type")) === "default") {
         sectPr.removeChild(f);
       }
@@ -156,9 +171,9 @@ export async function applyVisiblePageNumbering(
     const isLastSection = idx === totalSections - 1;
     const isPrelimSection = totalSections > 1 && !isLastSection;
 
-    const footerRef = getOrCreateWChild(sectPr, doc, "footerReference", SECTPR_CHILD_ORDER);
-    setWAttr(footerRef, "type", "default");
-    footerRef.setAttribute("r:id", isPrelimSection ? prelimRelId : mainRelId);
+    const partRef = getOrCreateWChild(sectPr, doc, refTag, SECTPR_CHILD_ORDER);
+    setWAttr(partRef, "type", "default");
+    partRef.setAttribute("r:id", isPrelimSection ? prelimRelId : mainRelId);
 
     // Suppress page number on first page (Title Page) of first section
     if (idx === 0 && rules.pageNumbering.suppressOnFirstPage) {
