@@ -1,0 +1,225 @@
+{
+  "id": "uw-madison",
+  "slug": "uw-madison",
+  "universityName": "University of Wisconsin–Madison",
+  "abbreviation": "UW–Madison",
+  "aliases": [
+    "UW Madison",
+    "UW–Madison",
+    "UW-Madison",
+    "UWMadison",
+    "Wisconsin Madison",
+    "University of Wisconsin Madison",
+    "University of Wisconsin–Madison",
+    "UW Wisconsin"
+  ],
+  "country": "United States",
+  "state": "Wisconsin",
+  "campus": "Madison, WI",
+  "graduateSchool": "University of Wisconsin–Madison Graduate School",
+  "department": "Graduate School Programs Requiring a Master's Thesis or Doctoral Dissertation",
+  "degreeProgram": "Master's Thesis / Doctoral Dissertation",
+  "degreeVariants": {
+    "masters": {
+      "label": "Master's Thesis",
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": false,
+      "requireVita": false,
+      "titlePageDegreeWord": "Thesis",
+      "notes": [
+        "Applies to Master's programs that require depositing a thesis at Memorial Library.",
+        "Title page is center-aligned, vertically centered, and double-spaced with camel-case title and 'UNIVERSITY OF WISCONSIN–MADISON' in all caps."
+      ]
+    },
+    "doctoral": {
+      "label": "Doctoral Dissertation",
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": true,
+      "requireVita": false,
+      "titlePageDegreeWord": "Dissertation",
+      "notes": [
+        "Doctoral title page includes both the centered dissertation block and the left-aligned Final Oral Examination date (MM/DD/YYYY) and committee list.",
+        "Deposited electronically via ProQuest/UMI ETD Administrator with a separate English UMI abstract (350 words or fewer)."
+      ]
+    }
+  },
+  "guidelineVersion": "UW–Madison Graduate School Master's & Doctoral Completion Guides (Verified Dec 2026)",
+  "verifiedAt": "2026-12-29",
+  "officialSource": "University of Wisconsin–Madison Graduate School — Master's Guide & Doctoral Guide",
+  "officialSourceUrl": "https://grad.wisc.edu/academics/doctoral-guide/",
+  "officialTemplateUrl": "https://grad.wisc.edu/academics/masters-guide/",
+  "requiresOfficialTemplate": false,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Determined by major academic program",
+  "notes": [
+    "Minimum 1.0\" margin on all four sides (top, bottom, left, right); wider compliant margins such as 1.25\" or 1.5\" are preserved.",
+    "At least 12-point legible type for main text (Times New Roman 12 pt is a suggested default, not mandatory); smaller legible type permitted for notes/captions/superscripts.",
+    "Double-spaced (2.0x) main text; lengthy quotations, footnotes, and bibliographies may be single-spaced with double space between entries.",
+    "Upper-right page numbers only (no running headers or decorative borders). Title page and optional copyright page are unnumbered; first numbered preliminary page starts at Roman numeral i; main body starts at Arabic 1.",
+    "Digital accessibility under ADA Title II takes effect April 26, 2027: use ordered heading styles, alt text for images, accessible tables, and run Word's Accessibility Checker before PDF export."
+  ],
+  "ambiguousRequirements": [
+    "US Letter (8.5\" × 11\") is used as a practical default; legitimate landscape sections for wide tables/figures are preserved.",
+    "No single font family is mandated; any legible typeface of at least 12 pt is permitted for main text.",
+    "Preliminary page order and in-document abstract inclusion may vary by major program; copyright page is optional.",
+    "Legacy 2022/2023 PDF sample links (wk7ejg, st9290, 2023/04 PDF) return 404; live Graduate School guide pages are used."
+  ],
+  "unsupportedRequirements": [
+    "Landscape page-number rotation (portrait-position numbering on landscape pages) must be configured and verified in Microsoft Word",
+    "Updating dynamic Table of Contents, List of Figures, and List of Tables fields (Ctrl+A then F9 in Word)",
+    "ProQuest/UMI ETD Administrator deposit, UMI <= 350-word abstract entry, and Memorial Library thesis deposit",
+    "Full ADA Title II / PDF/UA accessibility validation (April 26, 2027) and Microsoft Word Accessibility Checker review"
+  ],
+  "requirementMatrix": [
+    { "label": "Margins", "requirement": "Minimum 1.0\" on all four sides (wider compliant margins preserved)", "support": "auto_correct" },
+    { "label": "Body Font Size", "requirement": "At least 12 pt legible typeface (no arbitrary upper cap; 12 pt TNR default)", "support": "auto_correct" },
+    { "label": "Line Spacing", "requirement": "Double-spaced (2.0x) main text; single-spaced quotes/footnotes/references allowed", "support": "auto_correct" },
+    { "label": "Page Numbering", "requirement": "Upper-right corner (1.0\" prelim / >=0.5\" main); Title & Copyright unnumbered; prelim starts at i; main starts at 1", "support": "auto_correct" },
+    { "label": "Landscape Pages", "requirement": "Preserve landscape orientation; verify portrait-position page numbers in Word", "support": "manual_review" },
+    { "label": "Title Page & Copyright", "requirement": "Master's centered layout vs. Doctoral title + MM/DD/YYYY defense/committee block; optional Copyright", "support": "check_only" },
+    { "label": "DOCX Accessibility", "requirement": "Ordered headings & image alt text check (full PDF accessibility verified in Word/Acrobat)", "support": "manual_review" },
+    { "label": "ProQuest / Memorial Deposit", "requirement": "Final PDF export, embedded fonts, UMI abstract, warrant, and deposit", "support": "unsupported" }
+  ],
+  "rules": {
+    "id": "uw-madison",
+    "name": "UW–Madison — Thesis & Dissertation",
+    "description": "Minimum 1.0\" margins, >=12 pt legible font, 2.0x double-spaced main text, unnumbered title/copyright pages, Roman i prelims, Arabic 1+ main body in upper-right.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "footerInches": 0.5,
+        "minMarginInches": 1.0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": [
+        "Times New Roman",
+        "Georgia",
+        "Garamond",
+        "Palatino",
+        "Cambria",
+        "Arial",
+        "Calibri",
+        "Helvetica",
+        "Verdana",
+        "Times"
+      ],
+      "fontSizePt": 12,
+      "minFontSizePt": 12,
+      "noMaxFontSize": true,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "preserveParagraphSpacing": true,
+      "firstLineIndentInches": 0,
+      "preserveFirstLineIndent": true
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false,
+        "preserveExistingStyle": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false,
+        "preserveExistingStyle": true
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false,
+        "preserveExistingStyle": true
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": false,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 6
+    },
+    "captions": {
+      "enabled": false,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "header-right",
+      "suppressOnFirstPage": true,
+      "excludeTitleAndCopyrightFromPrelimCount": true,
+      "preliminaryHeaderDistanceInches": 1.0,
+      "headerDistanceInches": 0.5,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": false,
+      "requireCopyrightPage": false,
+      "requireDeclaration": false,
+      "requireCertificate": false,
+      "requireAcknowledgements": false,
+      "requireAbstract": false,
+      "requireTableOfContents": true,
+      "requireListOfFigures": false,
+      "requireListOfTables": false,
+      "requireVita": false,
+      "requireAppendicesSupport": true
+    }
+  }
+}

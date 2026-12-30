@@ -39,7 +39,7 @@ describe("10,000+ Word Realistic Thesis & Open XML Structural Regression Tests",
   it("installs real Word PAGE fields, footer relationships, Content_Types, titlePg, and section pgNumType across all 8 US presets", async () => {
     const originalBytes = await generateRealistic10kThesisDocx();
     const usPresets = UNIVERSITY_PRESETS.filter((p) => p.country === "United States");
-    expect(usPresets.length).toBe(9);
+    expect(usPresets.length).toBe(12);
 
     for (const preset of usPresets) {
       const pkg = await loadDocxPackage("realistic-10k.docx", originalBytes);
@@ -87,8 +87,8 @@ describe("10,000+ Word Realistic Thesis & Open XML Structural Regression Tests",
       const mainPgNum = getFirstChildByTagName(sectPrs[1], "pgNumType")!;
       const mainFmt = getWAttr(mainPgNum, "fmt");
 
-      if (preset.id === "university-of-florida") {
-        // UF uses continuous Arabic numbering throughout
+      if (preset.id === "university-of-florida" || preset.id === "uiuc") {
+        // UF and UIUC (Spring 2026) use continuous Arabic numbering throughout
         expect(prelimFmt).toBe("decimal");
         expect(mainFmt).toBe("decimal");
         expect(getWAttr(mainPgNum, "start")).toBeNull();

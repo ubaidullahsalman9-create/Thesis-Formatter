@@ -113,6 +113,7 @@ export function WorkspaceApp({
         "headings.h1",
         "headings.h2",
         "headings.h3",
+        "headings.uiucHierarchy",
         "references.hangingIndentInches",
         "captions",
         "pageNumbering",
@@ -139,6 +140,10 @@ export function WorkspaceApp({
     if (variant && cloned.preliminaryPages) {
       if (variant.requireCommitteePage !== undefined) {
         cloned.preliminaryPages.requireCommitteePage = variant.requireCommitteePage;
+      }
+      if (variant.requireDefenseCommitteeOnTitlePage !== undefined) {
+        cloned.preliminaryPages.requireDefenseCommitteeOnTitlePage =
+          variant.requireDefenseCommitteeOnTitlePage;
       }
       if (variant.requireVita !== undefined) {
         cloned.preliminaryPages.requireVita = variant.requireVita;

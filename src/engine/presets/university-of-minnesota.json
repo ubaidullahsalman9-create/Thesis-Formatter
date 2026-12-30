@@ -1,0 +1,218 @@
+{
+  "id": "university-of-minnesota",
+  "slug": "university-of-minnesota",
+  "universityName": "University of Minnesota Twin Cities",
+  "abbreviation": "UMN",
+  "aliases": [
+    "UMN",
+    "U of M",
+    "University of Minnesota",
+    "University of Minnesota Twin Cities",
+    "UMN Twin Cities",
+    "Minnesota University",
+    "University of Minnesota Minneapolis",
+    "University of Minnesota Graduate School"
+  ],
+  "country": "United States",
+  "state": "Minnesota",
+  "campus": "Twin Cities",
+  "graduateSchool": "Graduate Student Services and Progress (GSSP)",
+  "department": "Master's Plan A Thesis & Doctoral Dissertation Programs",
+  "degreeProgram": "Master's Plan A Thesis / Doctoral Dissertation",
+  "degreeVariants": {
+    "masters": {
+      "label": "Master's Plan A Thesis",
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": false,
+      "requireVita": false,
+      "titlePageDegreeWord": "Thesis",
+      "notes": [
+        "Applies to Master's Plan A programs requiring a thesis submission to GSSP.",
+        "Title page lists thesis title, student name, degree, advisor (and co-advisor if applicable), and degree completion/conferral year."
+      ]
+    },
+    "doctoral": {
+      "label": "Doctoral Dissertation",
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": false,
+      "requireVita": false,
+      "titlePageDegreeWord": "Dissertation",
+      "notes": [
+        "Doctoral candidates submit one PDF (under 1,000 MB) via ProQuest ETD Administrator, the Thesis/Dissertation Approval and Deposit Agreement, and UMNSED.",
+        "Do not add a separate committee page unless requested by your specific graduate program."
+      ]
+    }
+  },
+  "guidelineVersion": "UMN One Stop & Thesis Formatting & Submission Guidelines (Updated January 2023; Verified Dec 2026)",
+  "verifiedAt": "2026-12-30",
+  "officialSource": "University of Minnesota One Stop & Graduate Student Services and Progress (GSSP)",
+  "officialSourceUrl": "https://onestop.umn.edu/academics/grad-and-professional/thesis-or-dissertation-submission",
+  "officialTemplateUrl": "https://libguides.umn.edu/c.php?g=902394&p=6494613",
+  "requiresOfficialTemplate": false,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Determined by graduate program (cumulative bibliography or chapter-level references)",
+  "notes": [
+    "Margins: Minimum 1.0\" on all four sides across the entire manuscript (including notes, references, and appendices); 1.5\" left margin recommended if printing personal bound copies.",
+    "Fonts & Size: Standard legible fonts (recommended: Times New Roman, Helvetica, Arial, Courier) at >=10 pt for body text (>=9 pt for footnotes/headings); department-specific fonts are preserved.",
+    "Line Spacing: 1.5x or 2.0x (double) for main text; single spacing permitted for long quotations, notes, bibliography, captions, and appendices.",
+    "Page Numbering: Title page and optional Copyright page are neither numbered nor counted. Remaining introductory pages use lowercase Roman numerals starting at i; main text restarts at Arabic 1 and continues through bibliography and appendices.",
+    "Placement & Landscape: Portrait numbers permitted upper/lower center or right (never left). Landscape pages must NOT have page numbers in the top margin."
+  ],
+  "ambiguousRequirements": [
+    "Source conflict resolved: The January 2023 PDF diagram appears to label a copyright page as i, but its written text and the live One Stop page state that both Title Page and Copyright Page must neither be numbered nor counted.",
+    "US Letter (8.5\" × 11\") is used as a practical default; valid landscape sections are preserved.",
+    "Recommended fonts (Times New Roman, Helvetica, Arial, Courier) are advisory, not an exclusive whitelist.",
+    "Introductory abstract is optional/recommended (chapter-level abstracts are also permitted by some fields); ProQuest requires an abstract during online deposit."
+  ],
+  "unsupportedRequirements": [
+    "Landscape page-number placement and rotation must be verified in Microsoft Word (top-margin numbers are prohibited on landscape pages)",
+    "Updating dynamic Table of Contents, List of Tables, and List of Figures fields (Ctrl+A then F9 in Word)",
+    "Grayscale readability and non-color-only differentiation of research charts/graphs",
+    "ProQuest ETD Administrator submission (<1,000 MB PDF), Thesis/Dissertation Approval and Deposit Agreement, and UMNSED (doctoral)"
+  ],
+  "requirementMatrix": [
+    { "label": "Margins", "requirement": "Minimum 1.0\" on all sides (1.5\" left recommended for printing)", "support": "auto_correct" },
+    { "label": "Fonts & Size", "requirement": "Standard legible font >=10 pt body (>=9 pt notes/headings); TNR/Helvetica/Arial/Courier recommended", "support": "auto_correct" },
+    { "label": "Line Spacing", "requirement": "1.5x or 2.0x body; single spacing allowed for quotes, notes, bibliography, captions, appendices", "support": "auto_correct" },
+    { "label": "Page Numbering", "requirement": "Title & Copyright unnumbered and uncounted; prelim starts at Roman i; main body Arabic 1+ through appendices", "support": "auto_correct" },
+    { "label": "Portrait & Landscape Placement", "requirement": "Portrait: upper/lower center or right (never left); Landscape: no top-margin page numbers", "support": "auto_correct" },
+    { "label": "Recommended Lists & Abstract", "requirement": "List of Tables/Figures recommended when present; introductory or chapter-level abstract", "support": "check_only" },
+    { "label": "Accessibility & ProQuest Deposit", "requirement": "Alt text, grayscale-safe figures, Word TOC refresh, <1,000 MB PDF via ProQuest", "support": "manual_review" }
+  ],
+  "rules": {
+    "id": "university-of-minnesota",
+    "name": "University of Minnesota — Thesis & Dissertation",
+    "description": "Minimum 1.0\" margins (1.5\" left binding permitted), >=10 pt standard font, 1.5x or 2.0x body spacing, uncounted Title/Copyright pages, Roman i prelims, Arabic 1+ main body.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "footerInches": 0.5,
+        "minMarginInches": 1.0,
+        "maxMarginInches": 1.0,
+        "maxLeftMarginInches": 1.5
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": ["Times New Roman", "Helvetica", "Arial", "Courier"],
+      "allowAnyFontFamily": true,
+      "fontSizePt": 12,
+      "minFontSizePt": 10,
+      "noMaxFontSize": true,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left", "justify"],
+      "lineSpacing": 2.0,
+      "allowedLineSpacings": [1.5, 2.0],
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "preserveParagraphSpacing": true,
+      "firstLineIndentInches": 0,
+      "preserveFirstLineIndent": true
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 14,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false,
+        "preserveExistingStyle": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": false,
+        "preserveExistingStyle": true
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": true,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false,
+        "preserveExistingStyle": true
+      }
+    },
+    "abstract": {
+      "enabled": false,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": false,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 6
+    },
+    "captions": {
+      "enabled": false,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "allowedPositions": ["footer-center", "footer-right", "header-center", "header-right"],
+      "suppressOnFirstPage": true,
+      "excludeTitleAndCopyrightFromPrelimCount": true,
+      "landscapeNoTopPageNumbers": true,
+      "preliminaryFormat": "lowerRoman",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": false,
+      "requireCopyrightPage": false,
+      "requireDeclaration": false,
+      "requireCertificate": false,
+      "requireAcknowledgements": false,
+      "requireAbstract": false,
+      "requireTableOfContents": true,
+      "requireListOfFigures": false,
+      "requireListOfTables": false,
+      "recommendListOfFiguresAndTables": true,
+      "requireVita": false,
+      "requireAppendicesSupport": true
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "id": "uiuc",
+  "slug": "uiuc",
+  "universityName": "University of Illinois Urbana-Champaign",
+  "abbreviation": "UIUC",
+  "aliases": [
+    "UIUC",
+    "U of I",
+    "Illinois",
+    "University of Illinois",
+    "University of Illinois Urbana Champaign",
+    "University of Illinois Urbana-Champaign",
+    "University of Illinois at Urbana-Champaign",
+    "Illinois Graduate College"
+  ],
+  "country": "United States",
+  "state": "Illinois",
+  "campus": "Urbana-Champaign, IL",
+  "graduateSchool": "University of Illinois Graduate College",
+  "department": "All Graduate Programs (Master's Thesis & Doctoral Dissertation)",
+  "degreeProgram": "Master's Thesis / Doctoral Dissertation",
+  "degreeVariants": {
+    "masters": {
+      "label": "Master's Thesis",
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": false,
+      "requireVita": false,
+      "titlePageDegreeWord": "Thesis",
+      "notes": [
+        "Master's title page uses heading 'Adviser:', 'Advisers:', or 'Master's Committee:' and 'Thesis' in title case.",
+        "Only the document title is bold on the title page; font size must be 10 pt or 12 pt."
+      ]
+    },
+    "doctoral": {
+      "label": "Doctoral Dissertation",
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": true,
+      "requireVita": false,
+      "titlePageDegreeWord": "Dissertation",
+      "notes": [
+        "Doctoral title page uses heading 'Doctoral Committee:' with Chair first and Director of Research second (spelled-out professorial titles).",
+        "Deposited in IDEALS; optional ProQuest publishing available for doctoral dissertations."
+      ]
+    }
+  },
+  "guidelineVersion": "UIUC Graduate College Revised Format Requirements (Spring 2026 & Jan 2027 Accessibility Updates)",
+  "verifiedAt": "2026-12-29",
+  "officialSource": "University of Illinois Graduate College — Thesis & Dissertation Format Requirements",
+  "officialSourceUrl": "https://grad.illinois.edu/academics/thesis-dissertation/format-requirements",
+  "officialTemplateUrl": "https://grad.illinois.edu/academics/thesis-dissertation/format-requirements",
+  "requiresOfficialTemplate": false,
+  "isPublic": true,
+  "isDemonstrationPreset": false,
+  "citationStyle": "Determined by major academic program (not prescribed by Graduate College)",
+  "notes": [
+    "Spring 2026 Revision: Roman numeral preliminary numbering is removed. Page 1 (Title Page) and optional Copyright Page are unnumbered; Abstract begins at Arabic 2 (or 3 if Copyright Page is included) and continues sequentially without restarting at Chapter 1.",
+    "Margins: Minimum 1.0\" on all sides (exact 1.0\" on Title Page). Wider compliant margins in body sections are preserved.",
+    "Typography & Alignment: 10–12 pt legible font (no script/decorative fonts); 1.5x–2.0x consistent main-body spacing; strictly left-aligned body text (full justification prohibited).",
+    "Heading Hierarchy & TOC: Heading 1 is reserved for the Title Page title; Heading 2 is used for chapters, Abstract, Acknowledgments, TOC, References, and Appendices; Heading 3 for first-level subheadings. TOC includes only Heading 2–3 entries after TOC.",
+    "Lists of Figures & Tables: Not allowed under revised Spring 2026 rules unless pre-approved by the Thesis Office. Beginning January 1, 2027: figure alt text, table headers, heading styles, tagged PDF, and source file upload are required."
+  ],
+  "ambiguousRequirements": [
+    "No single font family is mandated; any legible non-script font at 10–12 pt is permitted (Times New Roman 12 pt is used only as a fallback default when correcting out-of-range fonts).",
+    "Body line spacing between 1.5x and 2.0x is permitted as long as it is consistent across the main text; single spacing is allowed for headings, footnotes, quotes, lists, captions, references, and appendices.",
+    "Official Word templates center footer page numbers, though the format guide permits consistent placement."
+  ],
+  "unsupportedRequirements": [
+    "Exact Table of Contents depth restriction (TOC \\t \"Heading 2,1,Heading 3,2\") and excluding front-matter Heading 2 entries must be verified and refreshed in Microsoft Word (Ctrl+A then F9)",
+    "Tagged PDF export, full table row/column header validation, and source-file upload (effective Jan 1, 2027) must be completed in Word/IDEALS",
+    "Thesis Office title-page pre-check, Thesis/Dissertation Approval (TDA) form, and IDEALS deposit"
+  ],
+  "requirementMatrix": [
+    { "label": "Margins", "requirement": "Minimum 1.0\" on all sides; 1.0\" on Title Page (wider body margins preserved)", "support": "auto_correct" },
+    { "label": "Fonts & Size", "requirement": "10–12 pt consistent legible font (notes/references/appendices down to 7 pt); 10 or 12 pt on Title Page", "support": "auto_correct" },
+    { "label": "Line Spacing", "requirement": "Consistent 1.5x–2.0x main body; single-spaced quotes/footnotes/lists/captions/references/appendices allowed", "support": "auto_correct" },
+    { "label": "Alignment", "requirement": "Left-aligned body text (full justification prohibited)", "support": "auto_correct" },
+    { "label": "Continuous Arabic Numbering", "requirement": "No Roman numerals; Title & Copyright unnumbered; Abstract starts at 2 (or 3 with Copyright); continuous through body", "support": "auto_correct" },
+    { "label": "Heading Hierarchy", "requirement": "H1 = Title only; H2 = Chapters/Major sections; H3 = First-level subheadings", "support": "auto_correct" },
+    { "label": "LOF / LOT Restriction & Abstract", "requirement": "No List of Figures/Tables without Thesis Office exception; no images/footnotes in Abstract", "support": "manual_review" },
+    { "label": "Accessibility & Deposit (Jan 2027)", "requirement": "Alt text, table headers, tagged PDF, and source file upload in IDEALS", "support": "manual_review" }
+  ],
+  "rules": {
+    "id": "uiuc",
+    "name": "UIUC — Thesis & Dissertation (Spring 2026 Revised)",
+    "description": "Minimum 1.0\" margins, 10–12 pt legible font, 1.5x–2.0x consistent spacing, left-aligned body, continuous Arabic numbering (Abstract 2 or 3), H1 title / H2 chapters / H3 subheadings.",
+    "sourceType": "preset",
+    "page": {
+      "enabled": true,
+      "size": "Letter",
+      "orientation": "portrait",
+      "margins": {
+        "enabled": true,
+        "topInches": 1.0,
+        "bottomInches": 1.0,
+        "leftInches": 1.0,
+        "rightInches": 1.0,
+        "gutterInches": 0,
+        "footerInches": 0.5,
+        "minMarginInches": 1.0
+      }
+    },
+    "body": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "allowedFontFamilies": [
+        "Times New Roman",
+        "Georgia",
+        "Garamond",
+        "Palatino",
+        "Cambria",
+        "Arial",
+        "Calibri",
+        "Helvetica",
+        "Verdana"
+      ],
+      "fontSizePt": 12,
+      "minFontSizePt": 10,
+      "maxFontSizePt": 12,
+      "colorHex": "000000",
+      "alignment": "left",
+      "allowedAlignments": ["left"],
+      "lineSpacing": 2.0,
+      "minLineSpacing": 1.5,
+      "maxLineSpacing": 2.0,
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "preserveParagraphSpacing": true,
+      "firstLineIndentInches": 0,
+      "preserveFirstLineIndent": true
+    },
+    "headings": {
+      "h1": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "center",
+        "spaceBeforePt": 0,
+        "spaceAfterPt": 12,
+        "keepNext": true,
+        "pageBreakBefore": false,
+        "preserveExistingStyle": true
+      },
+      "h2": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": false,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 12,
+        "spaceAfterPt": 6,
+        "keepNext": true,
+        "pageBreakBefore": true,
+        "preserveExistingStyle": true
+      },
+      "h3": {
+        "enabled": true,
+        "fontFamily": "Times New Roman",
+        "fontSizePt": 12,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "colorHex": "000000",
+        "alignment": "left",
+        "spaceBeforePt": 10,
+        "spaceAfterPt": 4,
+        "keepNext": true,
+        "pageBreakBefore": false,
+        "preserveExistingStyle": true
+      }
+    },
+    "abstract": {
+      "enabled": true,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 12,
+      "lineSpacing": 2.0,
+      "alignment": "left"
+    },
+    "references": {
+      "enabled": false,
+      "hangingIndentInches": 0.5,
+      "lineSpacing": 1.0,
+      "spaceAfterPt": 6
+    },
+    "captions": {
+      "enabled": false,
+      "fontFamily": "Times New Roman",
+      "fontSizePt": 10,
+      "italic": false,
+      "alignment": "center"
+    },
+    "pageNumbering": {
+      "enabled": true,
+      "position": "footer-center",
+      "allowedPositions": ["footer-center", "footer-right", "header-right", "header-center"],
+      "suppressOnFirstPage": true,
+      "continuousArabic": true,
+      "preliminaryFormat": "decimal",
+      "mainBodyFormat": "decimal"
+    },
+    "preliminaryPages": {
+      "requireTitlePage": true,
+      "requireCommitteePage": false,
+      "requireDefenseCommitteeOnTitlePage": false,
+      "requireCopyrightPage": false,
+      "requireDeclaration": false,
+      "requireCertificate": false,
+      "requireAcknowledgements": false,
+      "requireAbstract": true,
+      "requireTableOfContents": true,
+      "requireListOfFigures": false,
+      "requireListOfTables": false,
+      "prohibitListOfFiguresAndTables": true,
+      "disallowAbstractImagesAndFootnotes": true,
+      "uiucHeadingHierarchy": true,
+      "requireVita": false,
+      "requireAppendicesSupport": true
+    }
+  }
+}

@@ -205,6 +205,120 @@ export function analyzeDocxAgainstRules(
       });
     }
 
+    // UMN: Advisory recommendation for List of Figures / List of Tables when figures or tables exist
+    if (rules.preliminaryPages.recommendListOfFiguresAndTables) {
+      if (pkg.stats.tableCount > 0 && !structure.detectedSections.list_of_tables && !pkg.stats.hasListOfTablesField) {
+        issues.push({
+          id: "umn-recommend-lot",
+          ruleKey: "preliminaryPages.list_of_tables",
+          category: "headings",
+          status: "requires_manual_review",
+          title: "List of Tables recommended",
+          description:
+            "Tables were detected in the manuscript. UMN GSSP recommends a List of Tables (numbered in lowercase Roman numerals and listed in the TOC) if standard in your field.",
+          expected: "List of Tables (recommended when tables are present)",
+          actual: "Not detected (advisory)",
+          location: "Preliminary Pages",
+          affectedCount: 0,
+        });
+      }
+      if (pkg.stats.imageCount > 0 && !structure.detectedSections.list_of_figures && !pkg.stats.hasListOfFiguresField) {
+        issues.push({
+          id: "umn-recommend-lof",
+          ruleKey: "preliminaryPages.list_of_figures",
+          category: "headings",
+          status: "requires_manual_review",
+          title: "List of Figures recommended",
+          description:
+            "Figures/images were detected in the manuscript. UMN GSSP recommends a List of Figures (numbered in lowercase Roman numerals and listed in the TOC) if standard in your field.",
+          expected: "List of Figures (recommended when figures are present)",
+          actual: "Not detected (advisory)",
+          location: "Preliminary Pages",
+          affectedCount: 0,
+        });
+      }
+    }
+
+    // UIUC: Prohibit List of Figures / List of Tables unless Thesis Office exception approved
+    if (rules.preliminaryPages.prohibitListOfFiguresAndTables) {
+      const hasLofOrLot =
+        structure.detectedSections.list_of_figures ||
+        structure.detectedSections.list_of_tables ||
+        pkg.stats.hasListOfFiguresField ||
+        pkg.stats.hasListOfTablesField;
+      if (hasLofOrLot) {
+        issues.push({
+          id: "uiuc-prohibited-lof-lot",
+          ruleKey: "preliminaryPages.prohibitLofLot",
+          category: "headings",
+          status: "requires_manual_review",
+          title: "List of Figures / List of Tables detected",
+          description:
+            "Revised UIUC guidelines do not allow separate Lists of Figures or Tables unless you have prior Thesis Office approval. Confirm your exception or remove the list manually in Word.",
+          expected: "No List of Figures / Tables (unless Thesis Office exception approved)",
+          actual: "List of Figures / Tables detected",
+          location: "Preliminary Pages",
+          affectedCount: 1,
+        });
+      }
+    }
+
+    // UIUC: Abstract must not contain images or footnotes
+    if (rules.preliminaryPages.disallowAbstractImagesAndFootnotes) {
+      const absParagraphs = classified.filter((p) => p.role === "abstract");
+      const hasDisallowedInAbstract = absParagraphs.some(
+        (p) =>
+          p.hasDrawing ||
+          getDescendantsByTagName(p.element, "footnoteReference").length > 0
+      );
+      if (hasDisallowedInAbstract) {
+        issues.push({
+          id: "uiuc-abstract-media-footnotes",
+          ruleKey: "abstract.mediaFootnotes",
+          category: "body",
+          status: "requires_manual_review",
+          title: "Images or footnotes detected in Abstract",
+          description:
+            "UIUC does not permit images or footnotes inside the Abstract. Review and remove them manually in Microsoft Word.",
+          expected: "Plain English text abstract without images or footnotes",
+          actual: "Drawing or footnote reference detected in Abstract",
+          location: "Abstract",
+          affectedCount: 1,
+        });
+      }
+    }
+
+    // UIUC: Heading 1 reserved for Title Page title; Heading 2 for chapters; Heading 3 for first-level subheadings
+    if (rules.preliminaryPages.uiucHeadingHierarchy) {
+      const nonTitleH1 = classified.filter(
+        (p) =>
+          p.role === "heading1" &&
+          p.index > 15 &&
+          !/^title$/i.test(p.resolved.styleId || "")
+      );
+      issues.push({
+        id: "uiuc-heading-hierarchy",
+        ruleKey: "headings.uiucHierarchy",
+        category: "headings",
+        status: nonTitleH1.length > 0 ? "needs_correction" : "passed",
+        title: "UIUC Heading hierarchy (H1 title, H2 chapters, H3 subheadings)",
+        description:
+          nonTitleH1.length > 0
+            ? `${nonTitleH1.length} chapter/section heading(s) use Heading 1 instead of Heading 2. UIUC reserves Heading 1 for the Title Page title and uses Heading 2 for chapters.`
+            : "Heading levels follow UIUC's revised structure (Heading 1 for title only; Heading 2 for chapters).",
+        expected: "Heading 1 = Title only; Heading 2 = Chapters; Heading 3 = Subheadings",
+        actual:
+          nonTitleH1.length > 0
+            ? `${nonTitleH1.length} non-title Heading 1 paragraph(s)`
+            : "Compliant",
+        location: "Document Headings",
+        proposedCorrection:
+          nonTitleH1.length > 0
+            ? "Demote chapter-level Heading 1 paragraphs to Heading 2 and subheadings accordingly."
+            : undefined,
+        affectedCount: nonTitleH1.length,
+      });
+    }
     // Penn State / Committee Page quality checks (never fabricate or silently alter)
     if (rules.preliminaryPages.requireCommitteePage && structure.detectedSections.committee_page) {
       const prelimTexts = classified
@@ -268,7 +382,31 @@ export function analyzeDocxAgainstRules(
     }
   }
 
-  // 6b. Title Page Missing Information Audit (asks user, never fabricates)
+  // 6b. Doctoral Defense & Committee Block on Title Page (UW-Madison Doctoral)
+  if (rules.preliminaryPages?.requireDefenseCommitteeOnTitlePage) {
+    const earlyTexts = classified.slice(0, 40).map((p) => p.text);
+    const hasDefenseDate = earlyTexts.some((t) => /\b\d{1,2}\/\d{1,2}\/\d{4}\b/.test(t));
+    const hasCommitteeMention = earlyTexts.some((t) =>
+      /final oral examination|committee|professor/i.test(t)
+    );
+    issues.push({
+      id: "title-page-defense-committee",
+      ruleKey: "preliminaryPages.defenseCommitteeOnTitlePage",
+      category: "headings",
+      status: hasDefenseDate && hasCommitteeMention ? "passed" : "requires_manual_review",
+      title: "Doctoral title page defense date & committee block",
+      description:
+        hasDefenseDate && hasCommitteeMention
+          ? "Defense date (MM/DD/YYYY) and committee block detected on the title page. Verify left alignment, member titles, and departments in Word."
+          : "Doctoral title page must include the final oral examination date (MM/DD/YYYY) and left-aligned committee members with professorial titles and departments.",
+      expected: "Defense date (MM/DD/YYYY) and committee list on title page",
+      actual: hasDefenseDate && hasCommitteeMention ? "Detected" : "Needs review",
+      location: "Title Page",
+      affectedCount: hasDefenseDate && hasCommitteeMention ? 0 : 1,
+    });
+  }
+
+  // 6c. Title Page Missing Information Audit (asks user, never fabricates)
   if (rules.preliminaryPages?.requireTitlePage) {
     const titleAudit = detectMissingTitlePageFields(classified, options?.userTitleMeta);
     if (titleAudit.missingFields.length > 0) {
@@ -300,17 +438,28 @@ export function analyzeDocxAgainstRules(
     }
   }
 
-  // 7. Page Numbering (visible footer PAGE fields + section pgNumType) & Dynamic Fields
+  // 7. Page Numbering (visible footer/header PAGE fields + section pgNumType) & Dynamic Fields
   if (rules.pageNumbering.enabled) {
     const sectPrs = getDescendantsByTagName(pkg.documentXmlDoc, "sectPr");
-    const hasAllFooterRefs = sectPrs.every(
+    const allowedPos = rules.pageNumbering.allowedPositions || [rules.pageNumbering.position];
+    const allowFooter = allowedPos.some((p) => p.startsWith("footer-"));
+    const allowHeader = allowedPos.some((p) => p.startsWith("header-"));
+    const hasAllPageRefs = sectPrs.every(
       (s) =>
-        getFirstChildByTagName(s, "footerReference") !== null ||
-        (rules.pageNumbering.position === "header-right" &&
-          getFirstChildByTagName(s, "headerReference") !== null)
+        (allowFooter && getFirstChildByTagName(s, "footerReference") !== null) ||
+        (allowHeader && getFirstChildByTagName(s, "headerReference") !== null)
     );
+    const hasObsoleteRomanOrRestart =
+      Boolean(rules.pageNumbering.continuousArabic) &&
+      sectPrs.some((s, idx) => {
+        const pnt = getFirstChildByTagName(s, "pgNumType");
+        if (!pnt) return false;
+        const fmt = getWAttr(pnt, "fmt");
+        const start = getWAttr(pnt, "start");
+        return fmt === "lowerRoman" || (idx > 0 && start === "1");
+      });
     const hasExistingHeaderRefs =
-      rules.pageNumbering.position !== "header-right" &&
+      !allowHeader &&
       sectPrs.some((s) => getFirstChildByTagName(s, "headerReference") !== null);
     if (hasExistingHeaderRefs) {
       issues.push({
@@ -335,20 +484,104 @@ export function analyzeDocxAgainstRules(
       id: "page-numbering-fields",
       ruleKey: "pageNumbering",
       category: "pageNumbering",
-      status: hasAllFooterRefs ? "passed" : "needs_correction",
-      title: "Visible Word PAGE field footers & section numbering",
-      description: hasAllFooterRefs
-        ? `Footer PAGE fields and section numbering (${formats.join(" -> ")}) are configured across ${sectPrs.length} section(s).`
-        : `Missing Word footer PAGE field references on ${sectPrs.length} section(s). Apply formatting to install footer PAGE fields and ${rules.pageNumbering.preliminaryFormat} -> ${rules.pageNumbering.mainBodyFormat} transitions.`,
-      expected: `Footer PAGE field (${rules.pageNumbering.position}), Prelim: ${rules.pageNumbering.preliminaryFormat}, Body: ${rules.pageNumbering.mainBodyFormat}`,
-      actual: hasAllFooterRefs
-        ? `Configured (${formats.join(" -> ")})`
-        : `No footerReference (${formats.join(", ")})`,
+      status: hasAllPageRefs && !hasObsoleteRomanOrRestart ? "passed" : "needs_correction",
+      title: "Visible Word PAGE field numbering & section transitions",
+      description:
+        hasAllPageRefs && !hasObsoleteRomanOrRestart
+          ? `Page number fields and section numbering (${formats.join(" -> ")}) are configured across ${sectPrs.length} section(s).`
+          : hasObsoleteRomanOrRestart
+          ? "Detected obsolete Roman numeral preliminary numbering or Chapter 1 numbering restart. Revised UIUC rules require continuous Arabic numbering."
+          : `Missing Word PAGE field references on ${sectPrs.length} section(s). Apply formatting to install PAGE fields and ${rules.pageNumbering.preliminaryFormat} -> ${rules.pageNumbering.mainBodyFormat} transitions.`,
+      expected: `PAGE field (${allowedPos.join(" / ")}), Prelim: ${rules.pageNumbering.preliminaryFormat}, Body: ${rules.pageNumbering.mainBodyFormat}`,
+      actual:
+        hasAllPageRefs && !hasObsoleteRomanOrRestart
+          ? `Configured (${formats.join(" -> ")})`
+          : hasObsoleteRomanOrRestart
+          ? `Obsolete numbering (${formats.join(" -> ")})`
+          : `No PAGE reference (${formats.join(", ")})`,
       location: `Document sections (${sectPrs.length})`,
-      proposedCorrection: hasAllFooterRefs
-        ? undefined
-        : "Install Word footer PAGE fields, relationships, w:titlePg, and w:pgNumType.",
-      affectedCount: hasAllFooterRefs ? 0 : sectPrs.length,
+      proposedCorrection:
+        hasAllPageRefs && !hasObsoleteRomanOrRestart
+          ? undefined
+          : "Install Word PAGE fields, relationships, w:titlePg, and w:pgNumType.",
+      affectedCount: hasAllPageRefs && !hasObsoleteRomanOrRestart ? 0 : sectPrs.length,
+    });
+  }
+
+  // 7b. Landscape Sections & Accessibility Checks
+  const landscapeSections = getDescendantsByTagName(pkg.documentXmlDoc, "sectPr").filter((s) => {
+    const pgSz = getFirstChildByTagName(s, "pgSz");
+    if (!pgSz) return false;
+    const orient = getWAttr(pgSz, "orient");
+    const w = parseInt(getWAttr(pgSz, "w") || "0", 10);
+    const h = parseInt(getWAttr(pgSz, "h") || "0", 10);
+    return orient === "landscape" || (w > 0 && h > 0 && w > h);
+  });
+  if (landscapeSections.length > 0) {
+    const hasTopNumberOnLandscape =
+      Boolean(rules.pageNumbering.landscapeNoTopPageNumbers) &&
+      landscapeSections.some((s) => getFirstChildByTagName(s, "headerReference") !== null);
+    issues.push({
+      id: "landscape-page-numbering",
+      ruleKey: "page.landscape",
+      category: "pageNumbering",
+      status: "requires_manual_review",
+      title: hasTopNumberOnLandscape
+        ? "Landscape section has header reference (top-margin numbers disallowed)"
+        : "Landscape section page-number orientation",
+      description: hasTopNumberOnLandscape
+        ? "UMN prohibits page numbers in the top margin of landscape-oriented pages. Place landscape page numbers in the footer and verify rotation in Microsoft Word."
+        : `${landscapeSections.length} landscape section(s) preserved. Verify in Microsoft Word that page numbers on landscaped pages meet your university's placement rules.`,
+      expected: rules.pageNumbering.landscapeNoTopPageNumbers
+        ? "No top-margin page numbers on landscape pages"
+        : "Portrait-position page numbers on landscape pages",
+      actual: `${landscapeSections.length} landscape section(s) detected`,
+      location: "Landscape Sections",
+      affectedCount: landscapeSections.length,
+    });
+  }
+
+  const borderSections = getDescendantsByTagName(pkg.documentXmlDoc, "sectPr").filter(
+    (s) => getFirstChildByTagName(s, "pgBorders") !== null
+  );
+  if (borderSections.length > 0) {
+    issues.push({
+      id: "decorative-page-borders",
+      ruleKey: "page.borders",
+      category: "page",
+      status: "requires_manual_review",
+      title: "Decorative page borders detected",
+      description:
+        "Decorative page borders (w:pgBorders) were detected. Some graduate schools (such as UW-Madison) prohibit decorative borders—remove them in Word if disallowed.",
+      expected: "No decorative page borders",
+      actual: `${borderSections.length} section(s) with page borders`,
+      location: "Page Layout",
+      affectedCount: borderSections.length,
+    });
+  }
+
+  // DOCX Accessibility Checks (image alt text on w:drawing -> wp:docPr)
+  const drawings = getDescendantsByTagName(pkg.documentXmlDoc, "drawing");
+  let imagesMissingAltCount = 0;
+  for (const dr of drawings) {
+    const allEls = Array.from(dr.getElementsByTagName("*"));
+    const docPr = allEls.find((el) => (el.localName || el.nodeName.split(":").pop()) === "docPr");
+    if (!docPr || !(docPr.getAttribute("descr") || "").trim()) {
+      imagesMissingAltCount++;
+    }
+  }
+  if (imagesMissingAltCount > 0) {
+    issues.push({
+      id: "accessibility-image-alt-text",
+      ruleKey: "accessibility.altText",
+      category: "headings",
+      status: "requires_manual_review",
+      title: "Image alternative text (Alt Text) missing",
+      description: `${imagesMissingAltCount} embedded graphic(s) lack alternative text (descr). Add descriptive alt text in Microsoft Word and run Word's Accessibility Checker before PDF export.`,
+      expected: "Alt text on all figures/graphics",
+      actual: `${imagesMissingAltCount} graphic(s) missing alt text`,
+      location: "Figures & Graphics",
+      affectedCount: imagesMissingAltCount,
     });
   }
 
@@ -484,12 +717,18 @@ function analyzePageSetup(
     const hAttr = pgSz ? getWAttr(pgSz, "h") : null;
     const actualW = wAttr ? twipsToInches(parseInt(wAttr, 10)) : null;
     const actualH = hAttr ? twipsToInches(parseInt(hAttr, 10)) : null;
+    const orientAttr = pgSz ? getWAttr(pgSz, "orient") : null;
+    const isLandscape =
+      orientAttr === "landscape" ||
+      (actualW !== null && actualH !== null && actualW > actualH);
+    const secExpectedW = isLandscape ? targetDims.height : expectedW;
+    const secExpectedH = isLandscape ? targetDims.width : expectedH;
 
     if (
       actualW === null ||
       actualH === null ||
-      Math.abs(actualW - expectedW) > TOLERANCE_INCHES ||
-      Math.abs(actualH - expectedH) > TOLERANCE_INCHES
+      Math.abs(actualW - secExpectedW) > TOLERANCE_INCHES ||
+      Math.abs(actualH - secExpectedH) > TOLERANCE_INCHES
     ) {
       pageSizeMismatches++;
       actualPageDesc = actualW && actualH ? `${actualW}" × ${actualH}"` : "Not set";
@@ -506,11 +745,12 @@ function analyzePageSetup(
       const gutter = pgMar && getWAttr(pgMar, "gutter") ? twipsToInches(parseInt(getWAttr(pgMar, "gutter")!, 10)) : 0;
 
       const m = rules.page.margins;
-      const inRange = (val: number | null, exact: number) => {
+      const inRange = (val: number | null, exact: number, customMax?: number) => {
         if (val === null) return false;
-        if (m.minMarginInches !== undefined || m.maxMarginInches !== undefined) {
+        const maxLimit = customMax ?? m.maxMarginInches;
+        if (m.minMarginInches !== undefined || maxLimit !== undefined) {
           const minOk = m.minMarginInches === undefined || val >= m.minMarginInches - TOLERANCE_INCHES;
-          const maxOk = m.maxMarginInches === undefined || val <= m.maxMarginInches + TOLERANCE_INCHES;
+          const maxOk = maxLimit === undefined || val <= maxLimit + TOLERANCE_INCHES;
           return minOk && maxOk;
         }
         return Math.abs(val - exact) <= TOLERANCE_INCHES;
@@ -524,7 +764,7 @@ function analyzePageSetup(
       const mismatch =
         !inRange(top, expectedTop) ||
         !inRange(bottom, m.bottomInches) ||
-        !inRange(left, m.leftInches) ||
+        !inRange(left, m.leftInches, m.maxLeftMarginInches) ||
         !inRange(right, m.rightInches) ||
         gutter === null ||
         Math.abs(gutter - m.gutterInches) > TOLERANCE_INCHES;
@@ -593,19 +833,22 @@ function analyzeBodyParagraphs(
 
   const target = rules.body;
 
-  // Font family (supports allowedFontFamilies list)
+  // Font family (supports allowedFontFamilies list or allowAnyFontFamily advisory mode)
   const allowedFonts = (target.allowedFontFamilies && target.allowedFontFamilies.length > 0
     ? target.allowedFontFamilies
     : [target.fontFamily]
   ).map((f) => f.toLowerCase());
 
-  const fontMismatches = bodyParagraphs.filter(
-    (p) => !allowedFonts.includes((p.resolved.run.fontFamily || "").toLowerCase())
-  );
-  const expectedFontDesc =
-    target.allowedFontFamilies && target.allowedFontFamilies.length > 1
-      ? target.allowedFontFamilies.join(" / ")
-      : target.fontFamily;
+  const fontMismatches = target.allowAnyFontFamily
+    ? []
+    : bodyParagraphs.filter(
+        (p) => !allowedFonts.includes((p.resolved.run.fontFamily || "").toLowerCase())
+      );
+  const expectedFontDesc = target.allowAnyFontFamily
+    ? `Standard legible font (recommended: ${target.allowedFontFamilies?.join(", ") || target.fontFamily})`
+    : target.allowedFontFamilies && target.allowedFontFamilies.length > 1
+    ? target.allowedFontFamilies.join(" / ")
+    : target.fontFamily;
   issues.push({
     id: "body-font-family",
     ruleKey: "body.fontFamily",
@@ -628,17 +871,20 @@ function analyzeBodyParagraphs(
     sampleSnippets: fontMismatches.slice(0, 3).map((p) => p.text.slice(0, 80)),
   });
 
-  // Font size (supports minFontSizePt..maxFontSizePt range)
+  // Font size (supports minFontSizePt..maxFontSizePt range and noMaxFontSize)
   const minPt = target.minFontSizePt ?? target.fontSizePt;
-  const maxPt = target.maxFontSizePt ?? target.fontSizePt;
+  const maxPt = target.noMaxFontSize ? Infinity : (target.maxFontSizePt ?? target.fontSizePt);
   const sizeMismatches = bodyParagraphs.filter(
     (p) =>
       p.resolved.run.fontSizePt === undefined ||
       p.resolved.run.fontSizePt < minPt - TOLERANCE_PT ||
       p.resolved.run.fontSizePt > maxPt + TOLERANCE_PT
   );
-  const expectedSizeDesc =
-    minPt !== maxPt ? `${minPt}–${maxPt} pt` : `${target.fontSizePt} pt`;
+  const expectedSizeDesc = target.noMaxFontSize
+    ? `>= ${minPt} pt`
+    : minPt !== maxPt
+    ? `${minPt}–${maxPt} pt`
+    : `${target.fontSizePt} pt`;
   issues.push({
     id: "body-font-size",
     ruleKey: "body.fontSizePt",
@@ -664,26 +910,44 @@ function analyzeBodyParagraphs(
     affectedCount: sizeMismatches.length,
   });
 
-  // Line spacing (supports allowedLineSpacings list)
+  // Line spacing (supports discrete allowedLineSpacings OR continuous minLineSpacing..maxLineSpacing + consistency)
+  const hasRange = target.minLineSpacing !== undefined || target.maxLineSpacing !== undefined;
+  const minLine = target.minLineSpacing ?? 0;
+  const maxLine = target.maxLineSpacing ?? Infinity;
   const allowedLines =
     target.allowedLineSpacings && target.allowedLineSpacings.length > 0
       ? target.allowedLineSpacings
       : [target.lineSpacing];
-  const lineMismatches = bodyParagraphs.filter(
-    (p) =>
-      p.resolved.lineSpacing === undefined ||
-      !allowedLines.some((al) => Math.abs(p.resolved.lineSpacing! - al) <= TOLERANCE_LINE_SPACING)
+  const lineMismatches = bodyParagraphs.filter((p) => {
+    if (p.resolved.lineSpacing === undefined) return true;
+    if (hasRange) {
+      return (
+        p.resolved.lineSpacing < minLine - TOLERANCE_LINE_SPACING ||
+        p.resolved.lineSpacing > maxLine + TOLERANCE_LINE_SPACING
+      );
+    }
+    return !allowedLines.some((al) => Math.abs(p.resolved.lineSpacing! - al) <= TOLERANCE_LINE_SPACING);
+  });
+  const distinctBodyLines = new Set(
+    bodyParagraphs
+      .map((p) => (p.resolved.lineSpacing !== undefined ? Math.round(p.resolved.lineSpacing * 20) / 20 : null))
+      .filter((v): v is number => v !== null)
   );
-  const expectedLineDesc = allowedLines.map((l) => `${l}x`).join(" or ");
+  const inconsistentBodySpacing = hasRange && lineMismatches.length === 0 && distinctBodyLines.size > 1;
+  const expectedLineDesc = hasRange
+    ? `${minLine}x–${maxLine}x (consistent)`
+    : allowedLines.map((l) => `${l}x`).join(" or ");
   issues.push({
     id: "body-line-spacing",
     ruleKey: "body.lineSpacing",
     category: "body",
-    status: lineMismatches.length > 0 ? "needs_correction" : "passed",
+    status: lineMismatches.length > 0 || inconsistentBodySpacing ? "needs_correction" : "passed",
     title: "Body text line spacing",
     description:
       lineMismatches.length > 0
         ? `${lineMismatches.length} of ${bodyParagraphs.length} body paragraphs have non-matching line spacing.`
+        : inconsistentBodySpacing
+        ? `Body paragraphs mix different line spacings (${Array.from(distinctBodyLines).join("x, ")}x); UIUC requires consistent spacing.`
         : `All ${bodyParagraphs.length} body paragraphs use permitted line spacing (${expectedLineDesc}).`,
     expected: expectedLineDesc,
     actual:
@@ -693,45 +957,51 @@ function analyzeBodyParagraphs(
               p.resolved.lineSpacing ? `${p.resolved.lineSpacing}x` : "Default"
             )
           )
+        : inconsistentBodySpacing
+        ? `Mixed (${Array.from(distinctBodyLines).join("x, ")}x)`
         : expectedLineDesc,
     location: `${bodyParagraphs.length} body paragraphs`,
     proposedCorrection:
-      lineMismatches.length > 0 ? `Set line spacing to ${target.lineSpacing}x.` : undefined,
-    affectedCount: lineMismatches.length,
+      lineMismatches.length > 0 || inconsistentBodySpacing
+        ? `Set line spacing to ${target.lineSpacing}x.`
+        : undefined,
+    affectedCount: lineMismatches.length > 0 ? lineMismatches.length : inconsistentBodySpacing ? bodyParagraphs.length : 0,
   });
 
   // Paragraph spacing before/after
-  const spacingMismatches = bodyParagraphs.filter(
-    (p) =>
-      Math.abs((p.resolved.spaceBeforePt ?? 0) - target.spaceBeforePt) > TOLERANCE_PT ||
-      Math.abs((p.resolved.spaceAfterPt ?? 0) - target.spaceAfterPt) > TOLERANCE_PT
-  );
-  issues.push({
-    id: "body-paragraph-spacing",
-    ruleKey: "body.spacing",
-    category: "body",
-    status: spacingMismatches.length > 0 ? "needs_correction" : "passed",
-    title: "Body paragraph spacing (before/after)",
-    description:
-      spacingMismatches.length > 0
-        ? `${spacingMismatches.length} body paragraphs have non-matching before/after spacing.`
-        : "All body paragraphs match the required before/after spacing.",
-    expected: `${target.spaceBeforePt} pt before / ${target.spaceAfterPt} pt after`,
-    actual:
-      spacingMismatches.length > 0
-        ? summarizeValues(
-            spacingMismatches.map(
-              (p) => `${p.resolved.spaceBeforePt ?? 0} pt / ${p.resolved.spaceAfterPt ?? 0} pt`
+  if (!target.preserveParagraphSpacing) {
+    const spacingMismatches = bodyParagraphs.filter(
+      (p) =>
+        Math.abs((p.resolved.spaceBeforePt ?? 0) - target.spaceBeforePt) > TOLERANCE_PT ||
+        Math.abs((p.resolved.spaceAfterPt ?? 0) - target.spaceAfterPt) > TOLERANCE_PT
+    );
+    issues.push({
+      id: "body-paragraph-spacing",
+      ruleKey: "body.spacing",
+      category: "body",
+      status: spacingMismatches.length > 0 ? "needs_correction" : "passed",
+      title: "Body paragraph spacing (before/after)",
+      description:
+        spacingMismatches.length > 0
+          ? `${spacingMismatches.length} body paragraphs have non-matching before/after spacing.`
+          : "All body paragraphs match the required before/after spacing.",
+      expected: `${target.spaceBeforePt} pt before / ${target.spaceAfterPt} pt after`,
+      actual:
+        spacingMismatches.length > 0
+          ? summarizeValues(
+              spacingMismatches.map(
+                (p) => `${p.resolved.spaceBeforePt ?? 0} pt / ${p.resolved.spaceAfterPt ?? 0} pt`
+              )
             )
-          )
-        : `${target.spaceBeforePt} pt before / ${target.spaceAfterPt} pt after`,
-    location: `${bodyParagraphs.length} body paragraphs`,
-    proposedCorrection:
-      spacingMismatches.length > 0
-        ? `Set spacing to ${target.spaceBeforePt} pt before and ${target.spaceAfterPt} pt after.`
-        : undefined,
-    affectedCount: spacingMismatches.length,
-  });
+          : `${target.spaceBeforePt} pt before / ${target.spaceAfterPt} pt after`,
+      location: `${bodyParagraphs.length} body paragraphs`,
+      proposedCorrection:
+        spacingMismatches.length > 0
+          ? `Set spacing to ${target.spaceBeforePt} pt before and ${target.spaceAfterPt} pt after.`
+          : undefined,
+      affectedCount: spacingMismatches.length,
+    });
+  }
 
   // Alignment (supports allowedAlignments list)
   const allowedAligns =
@@ -764,35 +1034,37 @@ function analyzeBodyParagraphs(
   });
 
   // First-line indent
-  const indentMismatches = bodyParagraphs.filter(
-    (p) =>
-      Math.abs((p.resolved.firstLineIndentInches ?? 0) - target.firstLineIndentInches) >
-      TOLERANCE_INCHES
-  );
-  issues.push({
-    id: "body-first-line-indent",
-    ruleKey: "body.firstLineIndentInches",
-    category: "body",
-    status: indentMismatches.length > 0 ? "needs_correction" : "passed",
-    title: "Body first-line indentation",
-    description:
-      indentMismatches.length > 0
-        ? `${indentMismatches.length} body paragraphs have different first-line indentation.`
-        : `All body paragraphs have ${target.firstLineIndentInches}" first-line indent.`,
-    expected: `${target.firstLineIndentInches}"`,
-    actual:
-      indentMismatches.length > 0
-        ? summarizeValues(
-            indentMismatches.map((p) => `${p.resolved.firstLineIndentInches ?? 0}"`)
-          )
-        : `${target.firstLineIndentInches}"`,
-    location: `${bodyParagraphs.length} body paragraphs`,
-    proposedCorrection:
-      indentMismatches.length > 0
-        ? `Set first-line indent to ${target.firstLineIndentInches}".`
-        : undefined,
-    affectedCount: indentMismatches.length,
-  });
+  if (!target.preserveFirstLineIndent) {
+    const indentMismatches = bodyParagraphs.filter(
+      (p) =>
+        Math.abs((p.resolved.firstLineIndentInches ?? 0) - target.firstLineIndentInches) >
+        TOLERANCE_INCHES
+    );
+    issues.push({
+      id: "body-first-line-indent",
+      ruleKey: "body.firstLineIndentInches",
+      category: "body",
+      status: indentMismatches.length > 0 ? "needs_correction" : "passed",
+      title: "Body first-line indentation",
+      description:
+        indentMismatches.length > 0
+          ? `${indentMismatches.length} body paragraphs have different first-line indentation.`
+          : `All body paragraphs have ${target.firstLineIndentInches}" first-line indent.`,
+      expected: `${target.firstLineIndentInches}"`,
+      actual:
+        indentMismatches.length > 0
+          ? summarizeValues(
+              indentMismatches.map((p) => `${p.resolved.firstLineIndentInches ?? 0}"`)
+            )
+          : `${target.firstLineIndentInches}"`,
+      location: `${bodyParagraphs.length} body paragraphs`,
+      proposedCorrection:
+        indentMismatches.length > 0
+          ? `Set first-line indent to ${target.firstLineIndentInches}".`
+          : undefined,
+      affectedCount: indentMismatches.length,
+    });
+  }
 }
 
 function analyzeHeadingGroup(
@@ -806,6 +1078,22 @@ function analyzeHeadingGroup(
   if (!rule.enabled) return;
   const headings = classified.filter((p) => p.role === role);
   if (headings.length === 0) return;
+
+  if (rule.preserveExistingStyle) {
+    issues.push({
+      id: `heading-${key}`,
+      ruleKey: `headings.${key}`,
+      category: "headings",
+      status: "passed",
+      title: `${label} structure detected`,
+      description: `${headings.length} ${label} heading(s) detected and preserved.`,
+      expected: "Consistent structural heading hierarchy",
+      actual: `${headings.length} ${label} heading(s)`,
+      location: `${headings.length} ${label} headings`,
+      affectedCount: 0,
+    });
+    return;
+  }
 
   const mismatches = headings.filter((p) => {
     const fontMismatch =

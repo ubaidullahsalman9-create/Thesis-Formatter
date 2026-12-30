@@ -8,6 +8,9 @@ import uclaRaw from "./ucla.json";
 import purdueRaw from "./purdue.json";
 import uscRaw from "./usc.json";
 import pennStateRaw from "./penn-state.json";
+import uwMadisonRaw from "./uw-madison.json";
+import uiucRaw from "./uiuc.json";
+import umnRaw from "./university-of-minnesota.json";
 import genericDemoRaw from "./generic-academic-demo.json";
 import nustRaw from "./nust-ms-phd.json";
 import comsatsRaw from "./comsats-ms-phd.json";
@@ -23,6 +26,9 @@ const RAW_ALL_PRESETS = [
   purdueRaw,
   uscRaw,
   pennStateRaw,
+  uwMadisonRaw,
+  uiucRaw,
+  umnRaw,
   genericDemoRaw,
   // Preserved internally; hidden from public selector, SEO pages, and sitemap until approved
   nustRaw,

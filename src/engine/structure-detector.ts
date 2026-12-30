@@ -23,6 +23,7 @@ export type ParagraphRole =
 
 export type AcademicSectionKind =
   | "title_page"
+  | "copyright_page"
   | "committee_page"
   | "declaration"
   | "certificate"
@@ -109,6 +110,7 @@ export function classifyDocumentStructure(
 
   const detectedSections: Record<AcademicSectionKind, boolean> = {
     title_page: false,
+    copyright_page: false,
     committee_page: false,
     declaration: false,
     certificate: false,
@@ -161,6 +163,12 @@ export function classifyDocumentStructure(
       if (cleanMarker === "abstract") {
         activeSection = "abstract";
         detectedSections.abstract = true;
+      } else if (
+        i < 35 &&
+        (cleanMarker.includes("copyright by") || cleanMarker === "all rights reserved")
+      ) {
+        activeSection = "preliminary";
+        detectedSections.copyright_page = true;
       } else if (
         cleanMarker === "committee" ||
         cleanMarker === "committee page" ||

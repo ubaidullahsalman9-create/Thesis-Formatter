@@ -101,9 +101,46 @@ export async function applyVisiblePageNumbering(
     root.setAttribute("xmlns:r", R_NS);
   }
 
-  const useHeader = rules.pageNumbering.position === "header-right";
+  const sectPrsAll = getDescendantsByTagName(doc, "sectPr");
+  const allowedPos = rules.pageNumbering.allowedPositions || [rules.pageNumbering.position];
+  const allowFooter = allowedPos.some((p) => p.startsWith("footer-"));
+  const allowHeader = allowedPos.some((p) => p.startsWith("header-"));
+
+  // Preserve compliant existing page numbering when multiple positions are permitted
+  const hasLandscapeTopViolation =
+    Boolean(rules.pageNumbering.landscapeNoTopPageNumbers) &&
+    sectPrsAll.some((s) => {
+      const pgSz = getChildElementsByTagName(s, "pgSz")[0];
+      if (!pgSz) return false;
+      const orient = pgSz.getAttribute("w:orient") || pgSz.getAttribute("orient");
+      const w = parseInt(pgSz.getAttribute("w:w") || pgSz.getAttribute("w") || "0", 10);
+      const h = parseInt(pgSz.getAttribute("w:h") || pgSz.getAttribute("h") || "0", 10);
+      const isLand = orient === "landscape" || (w > 0 && h > 0 && w > h);
+      return isLand && getChildElementsByTagName(s, "headerReference").length > 0;
+    });
+
+  if (
+    !hasLandscapeTopViolation &&
+    rules.pageNumbering.allowedPositions &&
+    rules.pageNumbering.allowedPositions.length > 1 &&
+    sectPrsAll.length > 0 &&
+    sectPrsAll.every(
+      (s) =>
+        (allowFooter && getChildElementsByTagName(s, "footerReference").length > 0) ||
+        (allowHeader && getChildElementsByTagName(s, "headerReference").length > 0)
+    )
+  ) {
+    return { sectionsUpdated: 0 };
+  }
+
+  const useHeader =
+    rules.pageNumbering.position === "header-right" ||
+    rules.pageNumbering.position === "header-center";
   const alignment =
-    rules.pageNumbering.position === "footer-right" || useHeader ? "right" : "center";
+    rules.pageNumbering.position === "footer-right" ||
+    rules.pageNumbering.position === "header-right"
+      ? "right"
+      : "center";
   const fontFamily = rules.body.fontFamily || "Times New Roman";
   const fontSizePt = rules.body.fontSizePt || 12;
 
@@ -171,6 +208,15 @@ export async function applyVisiblePageNumbering(
     const isLastSection = idx === totalSections - 1;
     const isPrelimSection = totalSections > 1 && !isLastSection;
 
+    if (useHeader && rules.pageNumbering.headerDistanceInches !== undefined) {
+      const pgMar = getOrCreateWChild(sectPr, doc, "pgMar", SECTPR_CHILD_ORDER);
+      const distIn =
+        isPrelimSection && rules.pageNumbering.preliminaryHeaderDistanceInches !== undefined
+          ? rules.pageNumbering.preliminaryHeaderDistanceInches
+          : rules.pageNumbering.headerDistanceInches;
+      setWAttr(pgMar, "header", String(Math.round(distIn * 1440)));
+    }
+
     const partRef = getOrCreateWChild(sectPr, doc, refTag, SECTPR_CHILD_ORDER);
     setWAttr(partRef, "type", "default");
     partRef.setAttribute("r:id", isPrelimSection ? prelimRelId : mainRelId);
@@ -181,10 +227,18 @@ export async function applyVisiblePageNumbering(
     }
 
     const pgNumType = getOrCreateWChild(sectPr, doc, "pgNumType", SECTPR_CHILD_ORDER);
-    if (isPrelimSection) {
+    if (rules.pageNumbering.continuousArabic) {
+      setWAttr(pgNumType, "fmt", "decimal");
+      pgNumType.removeAttribute("w:start");
+      pgNumType.removeAttribute("start");
+    } else if (isPrelimSection) {
       const prelimFmt =
         rules.pageNumbering.preliminaryFormat === "decimal" ? "decimal" : "lowerRoman";
       setWAttr(pgNumType, "fmt", prelimFmt);
+      // UW-Madison: first numbered preliminary page starts at Roman numeral i (not shifted by unnumbered title/copyright pages)
+      if (rules.pageNumbering.excludeTitleAndCopyrightFromPrelimCount && idx === 1) {
+        setWAttr(pgNumType, "start", "1");
+      }
     } else {
       setWAttr(pgNumType, "fmt", "decimal");
       // Restart at 1 on Chapter 1 if preliminary section used lowerRoman

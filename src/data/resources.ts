@@ -217,6 +217,18 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
         url: "https://support.microsoft.com/en-us/office/start-page-numbering-later-in-your-document-c73e3d55-d722-4bd0-886e-0b0bd0eb3f02",
       },
       {
+        label: "University of Minnesota One Stop: Thesis & Dissertation Submission",
+        url: "https://onestop.umn.edu/academics/grad-and-professional/thesis-or-dissertation-submission",
+      },
+      {
+        label: "UIUC Graduate College: Revised Thesis & Dissertation Format Requirements",
+        url: "https://grad.illinois.edu/academics/thesis-dissertation/format-requirements",
+      },
+      {
+        label: "UW–Madison Graduate School: Master's & Doctoral Completion Guides",
+        url: "https://grad.wisc.edu/academics/doctoral-guide/",
+      },
+      {
         label: "Penn State Fox Graduate School: Theses and Dissertations",
         url: "https://gradschool.psu.edu/academics/theses-and-dissertations/",
       },
@@ -560,6 +572,18 @@ export const RESOURCE_GUIDES: ResourceGuide[] = [
       {
         label: "University of Michigan Rackham: Formatting Guidelines",
         url: "https://rackham.umich.edu/navigating-your-degree/formatting-guidelines/",
+      },
+      {
+        label: "University of Minnesota Libraries: Word Dissertation Formatting Guide",
+        url: "https://libguides.umn.edu/c.php?g=902394&p=6494613",
+      },
+      {
+        label: "UIUC Graduate College: Spring 2026 & Digital Accessibility Updates",
+        url: "https://grad.illinois.edu/academics/thesis-dissertation/thesis-updates-digital-accessibility",
+      },
+      {
+        label: "UW–Madison Graduate School: Dissertation & Accessibility Guidance",
+        url: "https://grad.wisc.edu/academics/doctoral-guide/",
       },
       {
         label: "Penn State Fox Graduate School: Formatting Tips & Support",

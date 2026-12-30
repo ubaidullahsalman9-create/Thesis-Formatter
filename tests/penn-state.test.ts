@@ -221,6 +221,41 @@ describe("Penn State University (Fox Graduate School) Integration", () => {
     expect(fontIssue?.status).toBe("passed");
     expect(sizeIssue?.status).toBe("passed");
     expect(lineIssue?.status).toBe("passed");
+    expect(report.issues.find((i) => i.id === "page-numbering-fields")?.status).toBe("passed");
+    // Reference hanging indent is NOT enforced by default for Penn State
+    expect(report.issues.find((i) => i.id === "references-hanging")).toBeUndefined();
+
+    // Formatting a compliant document must preserve its 0.75"/1.5" margins, 10 pt font, 1.5x spacing, and existing header/footer numbering
+    await applyFormattingRules(pkg, psu.rules);
+    const outCompliant = await exportDocxPackage(pkg);
+    const pkgAfter = await loadDocxPackage("psu-compliant-after.docx", outCompliant);
+    const sect = getDescendantsByTagName(pkgAfter.documentXmlDoc, "sectPr")[0];
+    const pgMar = sect.getElementsByTagName("w:pgMar")[0];
+    expect(pgMar.getAttribute("w:left")).toBe("2160"); // preserved 1.5 in left binding margin
+    expect(pgMar.getAttribute("w:top")).toBe("1080"); // preserved 0.75 in top margin
+    const afterReport = analyzeDocxAgainstRules(pkgAfter, psu.rules, { preset: psu });
+    expect(afterReport.issues.find((i) => i.id === "body-font-size")?.status).toBe("passed");
+    expect(afterReport.issues.find((i) => i.id === "body-line-spacing")?.status).toBe("passed");
+  });
+
+  it("supports all four permitted Penn State page-number positions without forcing header-right", async () => {
+    const psu = getPresetById("penn-state")!;
+    for (const pos of ["header-right", "header-center", "footer-right", "footer-center"] as const) {
+      const customRules = structuredClone(psu.rules);
+      customRules.pageNumbering.position = pos;
+      const bytes = await buildPennStateTestDocx({ includeHeaderRef: false });
+      const pkg = await loadDocxPackage(`psu-${pos}.docx`, bytes);
+      await applyFormattingRules(pkg, customRules);
+      const out = await exportDocxPackage(pkg);
+      const reloaded = await loadDocxPackage(`psu-${pos}-out.docx`, out);
+      const isHeader = pos.startsWith("header-");
+      const partName = isHeader ? "word/header_main.xml" : "word/footer_main.xml";
+      const partXml = await reloaded.zip.file(partName)?.async("string");
+      expect(partXml).toContain("PAGE");
+      expect(partXml).toContain(pos.endsWith("right") ? 'w:val="right"' : 'w:val="center"');
+      const rpt = analyzeDocxAgainstRules(reloaded, psu.rules, { preset: psu });
+      expect(rpt.issues.find((i) => i.id === "page-numbering-fields")?.status).toBe("passed");
+    }
   });
 
   it("detects missing Committee Page, prohibited committee titles, and missing mandatory doctoral Vita", async () => {

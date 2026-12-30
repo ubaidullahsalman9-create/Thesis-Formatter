@@ -97,7 +97,8 @@
         "gutterInches": 0,
         "footerInches": 0.5,
         "minMarginInches": 0.75,
-        "maxMarginInches": 1.5
+        "maxMarginInches": 1.0,
+        "maxLeftMarginInches": 1.5
       }
     },
     "body": {
@@ -177,7 +178,7 @@
       "alignment": "left"
     },
     "references": {
-      "enabled": true,
+      "enabled": false,
       "hangingIndentInches": 0.5,
       "lineSpacing": 1.0,
       "spaceAfterPt": 6
@@ -192,6 +193,12 @@
     "pageNumbering": {
       "enabled": true,
       "position": "header-right",
+      "allowedPositions": [
+        "header-right",
+        "header-center",
+        "footer-right",
+        "footer-center"
+      ],
       "suppressOnFirstPage": true,
       "preliminaryFormat": "lowerRoman",
       "mainBodyFormat": "decimal"

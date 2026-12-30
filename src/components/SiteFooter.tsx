@@ -91,6 +91,21 @@ export function SiteFooter() {
                   Penn State
                 </Link>
               </li>
+              <li>
+                <Link href="/thesis-formatting/uw-madison/" className="hover:text-white transition-colors">
+                  UW–Madison
+                </Link>
+              </li>
+              <li>
+                <Link href="/thesis-formatting/uiuc/" className="hover:text-white transition-colors">
+                  UIUC
+                </Link>
+              </li>
+              <li>
+                <Link href="/thesis-formatting/university-of-minnesota/" className="hover:text-white transition-colors">
+                  University of Minnesota
+                </Link>
+              </li>
             </ul>
           </div>
 

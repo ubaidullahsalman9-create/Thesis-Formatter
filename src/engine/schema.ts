@@ -6,6 +6,7 @@ export const AlignmentSchema = z.enum(["left", "center", "right", "justify"]);
 export const PageNumberPositionSchema = z.enum([
   "footer-center",
   "footer-right",
+  "header-center",
   "header-right",
 ]);
 
@@ -28,6 +29,7 @@ export const MarginsRuleSchema = z.object({
   chapterOpeningTopMarginInches: z.number().min(0.5).max(4).optional(),
   minMarginInches: z.number().min(0.2).max(4).optional(),
   maxMarginInches: z.number().min(0.2).max(4).optional(),
+  maxLeftMarginInches: z.number().min(0.2).max(4).optional(),
 });
 
 export const PageSetupRuleSchema = z.object({
@@ -43,9 +45,11 @@ export const BodyTextRuleSchema = z.object({
   enabled: z.boolean().default(true),
   fontFamily: z.string().min(1).max(100).default("Times New Roman"),
   allowedFontFamilies: z.array(z.string()).optional(),
+  allowAnyFontFamily: z.boolean().optional(),
   fontSizePt: z.number().min(6).max(36).default(12),
   minFontSizePt: z.number().min(6).max(36).optional(),
   maxFontSizePt: z.number().min(6).max(36).optional(),
+  noMaxFontSize: z.boolean().optional(),
   colorHex: z
     .string()
     .regex(/^[0-9A-Fa-f]{6}$/)
@@ -54,9 +58,13 @@ export const BodyTextRuleSchema = z.object({
   allowedAlignments: z.array(AlignmentSchema).optional(),
   lineSpacing: z.number().min(0.8).max(4).default(1.5),
   allowedLineSpacings: z.array(z.number()).optional(),
+  minLineSpacing: z.number().min(0.8).max(4).optional(),
+  maxLineSpacing: z.number().min(0.8).max(4).optional(),
   spaceBeforePt: z.number().min(0).max(72).default(0),
   spaceAfterPt: z.number().min(0).max(72).default(6),
+  preserveParagraphSpacing: z.boolean().optional(),
   firstLineIndentInches: z.number().min(0).max(3).default(0),
+  preserveFirstLineIndent: z.boolean().optional(),
 });
 
 export const HeadingStyleRuleSchema = z.object({
@@ -75,6 +83,7 @@ export const HeadingStyleRuleSchema = z.object({
   spaceAfterPt: z.number().min(0).max(72).default(6),
   keepNext: z.boolean().default(true),
   pageBreakBefore: z.boolean().default(false),
+  preserveExistingStyle: z.boolean().optional(),
 });
 
 export const HeadingsRuleSchema = z.object({
@@ -109,7 +118,13 @@ export const CaptionsRuleSchema = z.object({
 export const PageNumberingRuleSchema = z.object({
   enabled: z.boolean().default(false),
   position: PageNumberPositionSchema.default("footer-center"),
+  allowedPositions: z.array(PageNumberPositionSchema).optional(),
   suppressOnFirstPage: z.boolean().default(true),
+  excludeTitleAndCopyrightFromPrelimCount: z.boolean().optional(),
+  continuousArabic: z.boolean().optional(),
+  landscapeNoTopPageNumbers: z.boolean().optional(),
+  preliminaryHeaderDistanceInches: z.number().min(0.2).max(2).optional(),
+  headerDistanceInches: z.number().min(0.2).max(2).optional(),
   preliminaryFormat: z.enum(["lowerRoman", "decimal", "none"]).default("lowerRoman"),
   mainBodyFormat: z.enum(["decimal"]).default("decimal"),
 });
@@ -117,6 +132,7 @@ export const PageNumberingRuleSchema = z.object({
 export const PreliminaryPagesRuleSchema = z.object({
   requireTitlePage: z.boolean().default(false),
   requireCommitteePage: z.boolean().default(false),
+  requireDefenseCommitteeOnTitlePage: z.boolean().optional(),
   requireCopyrightPage: z.boolean().default(false),
   requireDeclaration: z.boolean().default(false),
   requireCertificate: z.boolean().default(false),
@@ -125,6 +141,10 @@ export const PreliminaryPagesRuleSchema = z.object({
   requireTableOfContents: z.boolean().default(false),
   requireListOfFigures: z.boolean().default(false),
   requireListOfTables: z.boolean().default(false),
+  prohibitListOfFiguresAndTables: z.boolean().optional(),
+  recommendListOfFiguresAndTables: z.boolean().optional(),
+  disallowAbstractImagesAndFootnotes: z.boolean().optional(),
+  uiucHeadingHierarchy: z.boolean().optional(),
   requireVita: z.boolean().default(false),
   requireAppendicesSupport: z.boolean().default(false),
   preliminaryOrder: z.array(z.string()).optional(),
@@ -160,6 +180,7 @@ export const UniversityRequirementItemSchema = z.object({
 export const DegreeVariantSchema = z.object({
   label: z.string(),
   requireCommitteePage: z.boolean().optional(),
+  requireDefenseCommitteeOnTitlePage: z.boolean().optional(),
   requireVita: z.boolean().optional(),
   titlePageDegreeWord: z.string().optional(),
   notes: z.array(z.string()).optional(),

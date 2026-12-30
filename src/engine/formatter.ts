@@ -154,6 +154,33 @@ export async function applyFormattingRules(
     appliedCorrections
   );
 
+  // 3b. UIUC Heading Hierarchy Mapping (demote non-title Heading 1 -> Heading 2 when enabled)
+  if (rules.preliminaryPages?.uiucHeadingHierarchy && isEnabled("headings.uiucHierarchy", true)) {
+    const nonTitleH1 = classified.filter(
+      (p) =>
+        p.role === "heading1" &&
+        p.index > 15 &&
+        !/^title$/i.test(p.resolved.styleId || "")
+    );
+    for (const cp of nonTitleH1) {
+      const pPr = getOrCreateWChild(cp.element, pkg.documentXmlDoc, "pPr", PPR_CHILD_ORDER);
+      const pStyle = getOrCreateWChild(pPr, pkg.documentXmlDoc, "pStyle", PPR_CHILD_ORDER);
+      setWAttr(pStyle, "val", "Heading2");
+      getOrCreateWChild(pPr, pkg.documentXmlDoc, "pageBreakBefore", PPR_CHILD_ORDER);
+      cp.role = "heading2";
+    }
+    if (nonTitleH1.length > 0) {
+      appliedCorrections.push({
+        id: "applied-uiuc-heading-hierarchy",
+        category: "Headings",
+        description: "Mapped chapter-level headings to Heading 2 (Heading 1 reserved for Title Page)",
+        before: "Heading 1 on chapter headings",
+        after: "Heading 2 with new-page chapter start",
+        count: nonTitleH1.length,
+      });
+    }
+  }
+
   // 4. References
   if (isEnabled("references.hangingIndentInches", rules.references.enabled)) {
     const refs = classified.filter((p) => p.role === "reference");
@@ -241,30 +268,65 @@ function applyPageSetup(
 
   sectPrs.forEach((sectPr, idx) => {
     if (applySize) {
+      const existingPgSz = getFirstChildByTagName(sectPr, "pgSz");
+      const existingOrient = existingPgSz ? getWAttr(existingPgSz, "orient") : null;
+      const existingW = existingPgSz ? parseInt(getWAttr(existingPgSz, "w") || "0", 10) : 0;
+      const existingH = existingPgSz ? parseInt(getWAttr(existingPgSz, "h") || "0", 10) : 0;
+      const isLandscapeSection =
+        existingOrient === "landscape" || (existingW > 0 && existingH > 0 && existingW > existingH);
+
       const pgSz = getOrCreateWChild(sectPr, doc, "pgSz", SECTPR_CHILD_ORDER);
-      setWAttr(pgSz, "w", String(inchesToTwips(widthInches)));
-      setWAttr(pgSz, "h", String(inchesToTwips(heightInches)));
-      if (rules.page.orientation === "landscape") {
+      if (isLandscapeSection) {
+        setWAttr(pgSz, "w", String(inchesToTwips(targetDims.height)));
+        setWAttr(pgSz, "h", String(inchesToTwips(targetDims.width)));
         setWAttr(pgSz, "orient", "landscape");
       } else {
-        removeWAttr(pgSz, "orient");
+        setWAttr(pgSz, "w", String(inchesToTwips(widthInches)));
+        setWAttr(pgSz, "h", String(inchesToTwips(heightInches)));
+        if (rules.page.orientation === "landscape") {
+          setWAttr(pgSz, "orient", "landscape");
+        } else {
+          removeWAttr(pgSz, "orient");
+        }
       }
     }
 
     if (applyMargins) {
       const pgMar = getOrCreateWChild(sectPr, doc, "pgMar", SECTPR_CHILD_ORDER);
       const m = rules.page.margins;
-      // Apply titlePageTopMarginInches (e.g. UMich Rackham 2.0") on the first/title section
-      const topToApply =
-        idx === 0 && m.titlePageTopMarginInches !== undefined
-          ? m.titlePageTopMarginInches
-          : m.topInches;
-      setWAttr(pgMar, "top", String(inchesToTwips(topToApply)));
-      setWAttr(pgMar, "bottom", String(inchesToTwips(m.bottomInches)));
-      setWAttr(pgMar, "left", String(inchesToTwips(m.leftInches)));
-      setWAttr(pgMar, "right", String(inchesToTwips(m.rightInches)));
-      setWAttr(pgMar, "gutter", String(inchesToTwips(m.gutterInches)));
-      setWAttr(pgMar, "footer", String(inchesToTwips(m.footerInches ?? 0.5)));
+      // Preserve compliant existing margins when a permitted range is configured
+      const readIn = (attr: string): number | null => {
+        const raw = getWAttr(pgMar, attr);
+        return raw ? parseInt(raw, 10) / 1440 : null;
+      };
+      const inRange = (val: number | null, customMax?: number) => {
+        if (val === null) return false;
+        const maxLim = customMax ?? m.maxMarginInches;
+        if (m.minMarginInches === undefined && maxLim === undefined) return false;
+        const minOk = m.minMarginInches === undefined || val >= m.minMarginInches - 0.04;
+        const maxOk = maxLim === undefined || val <= maxLim + 0.04;
+        return minOk && maxOk;
+      };
+      const alreadyCompliant =
+        (m.minMarginInches !== undefined || m.maxMarginInches !== undefined) &&
+        inRange(readIn("top")) &&
+        inRange(readIn("bottom")) &&
+        inRange(readIn("left"), m.maxLeftMarginInches) &&
+        inRange(readIn("right"));
+
+      if (!alreadyCompliant) {
+        // Apply titlePageTopMarginInches (e.g. UMich Rackham 2.0") on the first/title section
+        const topToApply =
+          idx === 0 && m.titlePageTopMarginInches !== undefined
+            ? m.titlePageTopMarginInches
+            : m.topInches;
+        setWAttr(pgMar, "top", String(inchesToTwips(topToApply)));
+        setWAttr(pgMar, "bottom", String(inchesToTwips(m.bottomInches)));
+        setWAttr(pgMar, "left", String(inchesToTwips(m.leftInches)));
+        setWAttr(pgMar, "right", String(inchesToTwips(m.rightInches)));
+        setWAttr(pgMar, "gutter", String(inchesToTwips(m.gutterInches)));
+        setWAttr(pgMar, "footer", String(inchesToTwips(m.footerInches ?? 0.5)));
+      }
     }
   });
 
@@ -303,9 +365,9 @@ function applyBodyFormatting(
   const applyFont = isEnabled("body.fontFamily", true);
   const applySize = isEnabled("body.fontSizePt", true);
   const applyLine = isEnabled("body.lineSpacing", true);
-  const applySpacing = isEnabled("body.spacing", true);
+  const applySpacing = isEnabled("body.spacing", !rules.body.preserveParagraphSpacing);
   const applyAlign = isEnabled("body.alignment", true);
-  const applyIndent = isEnabled("body.firstLineIndentInches", true);
+  const applyIndent = isEnabled("body.firstLineIndentInches", !rules.body.preserveFirstLineIndent);
 
   // Update Normal style in styles.xml if present
   if (stylesDoc) {
@@ -330,28 +392,67 @@ function applyBodyFormatting(
     }
   }
 
+  const allowedFonts = (
+    rules.body.allowedFontFamilies && rules.body.allowedFontFamilies.length > 0
+      ? rules.body.allowedFontFamilies
+      : [rules.body.fontFamily]
+  ).map((f) => f.toLowerCase());
+  const minPt = rules.body.minFontSizePt ?? rules.body.fontSizePt;
+  const maxPt = rules.body.noMaxFontSize
+    ? Infinity
+    : (rules.body.maxFontSizePt ?? rules.body.fontSizePt);
+  const hasLineRange =
+    rules.body.minLineSpacing !== undefined || rules.body.maxLineSpacing !== undefined;
+  const minLine = rules.body.minLineSpacing ?? 0;
+  const maxLine = rules.body.maxLineSpacing ?? Infinity;
+  const allowedLines =
+    rules.body.allowedLineSpacings && rules.body.allowedLineSpacings.length > 0
+      ? rules.body.allowedLineSpacings
+      : [rules.body.lineSpacing];
+  const allowedAligns =
+    rules.body.allowedAlignments && rules.body.allowedAlignments.length > 0
+      ? rules.body.allowedAlignments
+      : [rules.body.alignment];
+
   for (const cp of bodyParagraphs) {
     const pPr = getOrCreateWChild(cp.element, doc, "pPr");
-    if (applyLine || applySpacing) {
+    const fontCompliant =
+      Boolean(rules.body.allowAnyFontFamily) ||
+      allowedFonts.includes((cp.resolved.run.fontFamily || "").toLowerCase());
+    const sizeCompliant =
+      cp.resolved.run.fontSizePt !== undefined &&
+      cp.resolved.run.fontSizePt >= minPt - 0.25 &&
+      cp.resolved.run.fontSizePt <= maxPt + 0.25;
+    const lineCompliant =
+      cp.resolved.lineSpacing !== undefined &&
+      (hasLineRange
+        ? cp.resolved.lineSpacing >= minLine - 0.05 && cp.resolved.lineSpacing <= maxLine + 0.05
+        : allowedLines.some((al) => Math.abs(cp.resolved.lineSpacing! - al) <= 0.05));
+    const alignCompliant = allowedAligns.includes(cp.resolved.alignment || "left");
+
+    const needLineChange = applyLine && !lineCompliant;
+    if (needLineChange || applySpacing) {
       setParagraphSpacing(
         pPr,
         doc,
-        applyLine ? rules.body.lineSpacing : undefined,
+        needLineChange ? rules.body.lineSpacing : undefined,
         applySpacing ? rules.body.spaceBeforePt : undefined,
         applySpacing ? rules.body.spaceAfterPt : undefined
       );
     }
-    if (applyAlign) {
+    if (applyAlign && !alignCompliant) {
       setParagraphAlignment(pPr, doc, rules.body.alignment);
     }
     if (applyIndent && !cp.hasNumPr) {
       setParagraphFirstLineIndent(pPr, doc, rules.body.firstLineIndentInches);
     }
 
-    if (applyFont || applySize) {
+    const needFontChange = applyFont && !fontCompliant;
+    const needSizeChange = applySize && !sizeCompliant;
+    if (needFontChange || needSizeChange) {
       const pRPr = getOrCreateWChild(pPr, doc, "rPr", PPR_CHILD_ORDER);
-      if (applyFont) setRunFont(pRPr, doc, rules.body.fontFamily);
-      if (applySize) setRunSize(pRPr, doc, rules.body.fontSizePt);
+      if (needFontChange) setRunFont(pRPr, doc, rules.body.fontFamily);
+      if (needSizeChange) setRunSize(pRPr, doc, rules.body.fontSizePt);
 
       const runs = getChildElementsByTagName(cp.element, "r");
       for (const r of runs) {
@@ -367,8 +468,8 @@ function applyBodyFormatting(
           continue;
         }
         const rPr = getOrCreateWChild(r, doc, "rPr");
-        if (applyFont) setRunFont(rPr, doc, rules.body.fontFamily);
-        if (applySize) setRunSize(rPr, doc, rules.body.fontSizePt);
+        if (needFontChange) setRunFont(rPr, doc, rules.body.fontFamily);
+        if (needSizeChange) setRunSize(rPr, doc, rules.body.fontSizePt);
       }
     }
   }
@@ -438,7 +539,7 @@ function applyHeadingFormatting(
   corrections: AppliedCorrection[],
   chapterTopExtraPt = 0
 ): void {
-  if (!enabled) return;
+  if (!enabled || rule.preserveExistingStyle) return;
 
   const effectiveSpaceBeforePt =
     styleId === "Heading1" && rule.pageBreakBefore && chapterTopExtraPt > 0
